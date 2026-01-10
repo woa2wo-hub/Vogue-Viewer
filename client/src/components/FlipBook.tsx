@@ -406,10 +406,10 @@ function CategoriesPage({ onExplore }: { onExplore: (path: string) => void }) {
         initial={{ opacity: 0, x: -30 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ delay: 0.3 }}
-        className="absolute top-[22%] left-[18%]"
+        className="absolute top-[22%] left-[25%]"
       >
         <h2 
-          className="font-display text-[4.5vw] font-black tracking-tight cursor-pointer hover:text-black/60 transition-colors"
+          className="font-display text-[4vw] font-black tracking-tight cursor-pointer hover:text-black/60 transition-colors"
           onClick={() => onExplore('/fashion')}
         >
           FASHION
@@ -420,14 +420,14 @@ function CategoriesPage({ onExplore }: { onExplore: (path: string) => void }) {
         initial={{ opacity: 0, x: 30 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ delay: 0.35 }}
-        className="absolute top-[20%] right-[15%] cursor-pointer"
+        className="absolute top-[20%] right-[22%] cursor-pointer"
         onClick={() => onExplore('/fashion')}
       >
         <CategoryPill 
           imageSrc="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=500&h=180&fit=crop"
           videoSrc="https://cdn.coverr.co/videos/coverr-woman-in-a-photoshoot-5169/1080p.mp4"
-          width="280px"
-          height="70px"
+          width="250px"
+          height="65px"
         />
       </motion.div>
 
@@ -435,7 +435,7 @@ function CategoriesPage({ onExplore }: { onExplore: (path: string) => void }) {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.4 }}
-        className="absolute top-[42%] left-[15%] cursor-pointer"
+        className="absolute top-[42%] left-[22%] cursor-pointer"
         onClick={() => onExplore('/beauty')}
       >
         <PolaroidImages />
@@ -445,10 +445,10 @@ function CategoriesPage({ onExplore }: { onExplore: (path: string) => void }) {
         initial={{ opacity: 0, x: 30 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ delay: 0.45 }}
-        className="absolute top-[45%] right-[18%]"
+        className="absolute top-[45%] right-[25%]"
       >
         <h2 
-          className="font-display text-[4.5vw] font-black tracking-tight cursor-pointer hover:text-black/60 transition-colors"
+          className="font-display text-[4vw] font-black tracking-tight cursor-pointer hover:text-black/60 transition-colors"
           onClick={() => onExplore('/beauty')}
         >
           BEAUTY
@@ -459,10 +459,10 @@ function CategoriesPage({ onExplore }: { onExplore: (path: string) => void }) {
         initial={{ opacity: 0, x: -30 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ delay: 0.5 }}
-        className="absolute top-[65%] left-[15%]"
+        className="absolute top-[65%] left-[22%]"
       >
         <h2 
-          className="font-display text-[4.5vw] font-black tracking-tight cursor-pointer hover:text-black/60 transition-colors"
+          className="font-display text-[4vw] font-black tracking-tight cursor-pointer hover:text-black/60 transition-colors"
           onClick={() => onExplore('/life')}
         >
           LIVING
@@ -473,14 +473,14 @@ function CategoriesPage({ onExplore }: { onExplore: (path: string) => void }) {
         initial={{ opacity: 0, x: 30 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ delay: 0.55 }}
-        className="absolute top-[68%] right-[12%] cursor-pointer"
+        className="absolute top-[68%] right-[20%] cursor-pointer"
         onClick={() => onExplore('/life')}
       >
         <CategoryPill 
           imageSrc="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=500&h=180&fit=crop"
           videoSrc="https://cdn.coverr.co/videos/coverr-a-woman-walking-on-a-field-7447/1080p.mp4"
-          width="320px"
-          height="80px"
+          width="280px"
+          height="70px"
         />
       </motion.div>
     </div>
