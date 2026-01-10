@@ -1,13 +1,19 @@
 import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useSpring, useMotionValue } from 'framer-motion';
 
 export function CustomCursor() {
-  const [position, setPosition] = useState({ x: 0, y: 0 });
   const [isVisible, setIsVisible] = useState(false);
+  const cursorX = useMotionValue(0);
+  const cursorY = useMotionValue(0);
+  
+  const springConfig = { damping: 20, stiffness: 150, mass: 0.5 };
+  const cursorXSpring = useSpring(cursorX, springConfig);
+  const cursorYSpring = useSpring(cursorY, springConfig);
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
-      setPosition({ x: e.clientX, y: e.clientY });
+      cursorX.set(e.clientX - 37.5);
+      cursorY.set(e.clientY - 37.5);
       setIsVisible(true);
     };
 
@@ -28,7 +34,7 @@ export function CustomCursor() {
       document.body.removeEventListener('mouseleave', handleMouseLeave);
       document.body.removeEventListener('mouseenter', handleMouseEnter);
     };
-  }, []);
+  }, [cursorX, cursorY]);
 
   return (
     <motion.div
@@ -36,8 +42,8 @@ export function CustomCursor() {
       style={{
         width: '75px',
         height: '75px',
-        left: position.x - 37.5,
-        top: position.y - 37.5,
+        x: cursorXSpring,
+        y: cursorYSpring,
         backgroundColor: 'white',
         mixBlendMode: 'difference',
       }}
@@ -46,10 +52,8 @@ export function CustomCursor() {
         opacity: isVisible ? 1 : 0,
       }}
       transition={{
-        type: 'spring',
-        stiffness: 500,
-        damping: 28,
-        mass: 0.5,
+        scale: { type: 'spring', stiffness: 500, damping: 28 },
+        opacity: { duration: 0.2 },
       }}
     />
   );
