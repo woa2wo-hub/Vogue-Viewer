@@ -241,17 +241,17 @@ function HeroPage() {
         />
       </div>
 
-      <div className="absolute right-0 top-0 w-1/2 h-full bg-white flex flex-col justify-end p-12 pb-24">
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5, duration: 0.8 }}
-          className="font-display text-[8vw] font-bold tracking-[0.05em] leading-none text-black"
-          data-testid="hero-title"
-        >
-          VOGUE
-        </motion.h1>
-      </div>
+      <div className="absolute right-0 top-0 w-1/2 h-full bg-white" />
+      
+      <motion.h1
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.5, duration: 0.8 }}
+        className="absolute left-[75%] bottom-24 -translate-x-1/2 font-display text-[12vw] font-bold tracking-[0.05em] leading-none text-black z-10"
+        data-testid="hero-title"
+      >
+        VOGUE
+      </motion.h1>
 
       <motion.div
         initial={{ opacity: 0, y: 20 }}
