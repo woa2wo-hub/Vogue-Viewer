@@ -533,20 +533,23 @@ function CulturePage({ onExplore, onScrollComplete, onScrollBack }: { onExplore:
       category: 'POP-UP',
       image: 'https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=600&h=800&fit=crop',
       bgColor: '#af272f',
+      position: { top: '8%', left: '5%' },
     },
     {
-      title: 'HANA X G-DRAGON',
+      title: 'HANA X G-DRAGON\nINSIDE THE\nGIANT\'S DREAM',
       date: '2025.11',
-      category: 'CULTURE',
+      category: 'POP-UP',
       image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&h=800&fit=crop',
       bgColor: '#1c8078',
+      position: { top: '20%', left: '35%' },
     },
     {
-      title: 'MURAKAMI WORLD',
+      title: 'MURAKAMI\nTAKASHI X\nCASETIFY\n\'MURAKAMI\nWORLD\'',
       date: '2025.09',
-      category: 'ART',
+      category: 'POP-UP',
       image: 'https://images.unsplash.com/photo-1611923134239-b9be5816e23c?w=600&h=800&fit=crop',
       bgColor: '#174398',
+      position: { top: '35%', right: '5%' },
     },
   ];
 
@@ -588,96 +591,80 @@ function CulturePage({ onExplore, onScrollComplete, onScrollBack }: { onExplore:
     return () => container.removeEventListener('wheel', handleWheel);
   }, [expandedCount, cards.length, onScrollComplete, onScrollBack]);
 
-  const getCardStyle = (index: number) => {
-    const isExpanded = index < expandedCount;
-    const baseScale = 0.5;
-    const expandedScale = 1;
-    const stackOffset = (cards.length - 1 - index) * 40;
-    
-    return {
-      scale: isExpanded ? expandedScale : baseScale + (index * 0.15),
-      y: isExpanded ? 0 : stackOffset,
-      zIndex: isExpanded ? cards.length + index : cards.length - index,
-      opacity: 1,
-    };
-  };
-
   return (
-    <div ref={containerRef} className="relative w-full h-full bg-[#f5f5f5] overflow-hidden">
+    <div ref={containerRef} className="relative w-full h-full bg-black overflow-hidden">
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.2 }}
         className="absolute top-8 left-8 z-50"
       >
-        <span className="font-display text-2xl font-bold text-black tracking-[0.1em]">
+        <span className="font-display text-2xl font-bold text-white tracking-[0.1em]">
           VOGUE
         </span>
       </motion.div>
 
-      <div className="h-full flex items-center justify-center">
-        <div className="relative w-[320px] h-[450px] md:w-[380px] md:h-[520px]">
-          {cards.map((card, i) => {
-            const style = getCardStyle(i);
-            const isExpanded = i < expandedCount;
+      {cards.map((card, i) => {
+        const isExpanded = i < expandedCount;
+        
+        return (
+          <motion.article
+            key={card.title}
+            className="absolute w-[280px] h-[340px] md:w-[320px] md:h-[400px] rounded-2xl overflow-hidden shadow-2xl cursor-pointer"
+            style={{
+              backgroundColor: card.bgColor,
+              top: card.position.top,
+              left: card.position.left,
+              right: card.position.right,
+              zIndex: i + 1,
+            }}
+            initial={{ scale: 0.6, opacity: 0 }}
+            animate={{
+              scale: isExpanded ? 1 : 0.6,
+              opacity: 1,
+            }}
+            transition={{
+              type: 'spring',
+              stiffness: 200,
+              damping: 25,
+            }}
+            onClick={onExplore}
+            data-cursor-hover
+          >
+            <img
+              src={card.image}
+              alt={card.title}
+              className="absolute inset-0 w-full h-full object-cover"
+            />
             
-            return (
-              <motion.article
-                key={card.title}
-                className="absolute inset-0 rounded-2xl overflow-hidden shadow-2xl cursor-pointer"
-                style={{
-                  backgroundColor: card.bgColor,
-                  zIndex: style.zIndex,
-                  originY: 1,
-                }}
-                animate={{
-                  scale: style.scale,
-                  y: style.y,
-                  opacity: style.opacity,
-                }}
-                transition={{
-                  type: 'spring',
-                  stiffness: 200,
-                  damping: 25,
-                }}
-                onClick={onExplore}
-                data-cursor-hover
-              >
-                <img
-                  src={card.image}
-                  alt={card.title}
-                  className="absolute inset-0 w-full h-full object-cover"
-                />
-                
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                
-                <motion.div 
-                  className="absolute top-4 left-4"
-                  animate={{ opacity: isExpanded ? 1 : 0.5 }}
-                >
-                  <svg className="w-14 h-14" viewBox="0 0 126 122" fill="none">
-                    <path d="M26.832 0.0130401L90.4371 0.0130401C107.584 -0.455383 126 11.7106 126 34.1689V86.6192C126 104.081 113.3 116.299 90.4371 116.299H27.486C17.6503 116.156 6.33657 120.515 3.24983 121.66C-0.281607 122.961 -0.294687 120.189 0.280807 119.057C1.58875 116.455 8.87397 109.949 9.18788 90.2234L9.18788 16.8372C9.18788 7.67696 13.491 0.0130401 26.832 0.0130401Z" fill="black"/>
-                    <text x="63" y="65" textAnchor="middle" fill="#00D8A3" fontSize="16" fontWeight="bold">NEW</text>
-                  </svg>
-                </motion.div>
-                
-                <motion.div 
-                  className="absolute bottom-0 left-0 right-0 p-6 text-white"
-                  animate={{ opacity: isExpanded ? 1 : 0.7 }}
-                >
-                  <div className="text-sm opacity-70 mb-2">{card.date}</div>
-                  <h2 className="font-display text-xl md:text-2xl font-bold leading-tight mb-3">
-                    {card.title}
-                  </h2>
-                  <div className="inline-block px-3 py-1 bg-white/20 backdrop-blur-sm rounded-full text-xs">
-                    {card.category}
-                  </div>
-                </motion.div>
-              </motion.article>
-            );
-          })}
-        </div>
-      </div>
+            <div className="absolute top-4 left-4">
+              <div className="w-8 h-8 rounded-full bg-[#00D8A3]" />
+            </div>
+            
+            <div className="absolute top-4 right-4 -rotate-12">
+              <svg className="w-16 h-16" viewBox="0 0 126 122" fill="none">
+                <path d="M26.832 0.0130401L90.4371 0.0130401C107.584 -0.455383 126 11.7106 126 34.1689V86.6192C126 104.081 113.3 116.299 90.4371 116.299H27.486C17.6503 116.156 6.33657 120.515 3.24983 121.66C-0.281607 122.961 -0.294687 120.189 0.280807 119.057C1.58875 116.455 8.87397 109.949 9.18788 90.2234L9.18788 16.8372C9.18788 7.67696 13.491 0.0130401 26.832 0.0130401Z" fill="white"/>
+                <text x="63" y="60" textAnchor="middle" fill="#000" fontSize="14" fontWeight="bold">NEW</text>
+              </svg>
+            </div>
+            
+            <div className="absolute inset-0 p-5 flex flex-col justify-between text-white">
+              <div>
+                <div className="text-xs opacity-80 mb-2">{card.date}</div>
+                <h2 className="font-display text-xl md:text-2xl font-bold leading-tight whitespace-pre-line">
+                  {card.title}
+                </h2>
+              </div>
+              
+              <div className="flex items-end justify-between">
+                <div className="inline-block px-4 py-2 border border-white/50 text-xs tracking-wider">
+                  {card.category}
+                </div>
+              </div>
+            </div>
+          </motion.article>
+        );
+      })}
       
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -685,14 +672,14 @@ function CulturePage({ onExplore, onScrollComplete, onScrollBack }: { onExplore:
         transition={{ delay: 0.5 }}
         className="absolute bottom-28 left-1/2 -translate-x-1/2 text-center"
       >
-        <p className="text-sm text-black/40">
-          {expandedCount < cards.length ? 'Scroll to expand cards' : 'Scroll to continue'}
+        <p className="text-sm text-white/40">
+          {expandedCount < cards.length ? 'Scroll to expand' : 'Scroll to continue'}
         </p>
         <div className="flex gap-2 justify-center mt-3">
           {cards.map((_, i) => (
             <div 
               key={i}
-              className={`w-2 h-2 rounded-full transition-colors ${i < expandedCount ? 'bg-black' : 'bg-black/20'}`}
+              className={`w-2 h-2 rounded-full transition-colors ${i < expandedCount ? 'bg-white' : 'bg-white/20'}`}
             />
           ))}
         </div>
