@@ -232,8 +232,8 @@ function PageContent({ page, onExplore, onGoToNextPage, onGoToPrevPage }: PageCo
 
 function HeroPage() {
   return (
-    <div className="relative w-full h-full flex">
-      <div className="w-1/2 h-full relative overflow-hidden">
+    <div className="relative w-full h-full">
+      <div className="absolute left-0 top-0 w-1/2 h-full overflow-hidden">
         <img
           src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1200&h=1600&fit=crop"
           alt="Fashion editorial"
@@ -241,24 +241,7 @@ function HeroPage() {
         />
       </div>
 
-      <div className="w-1/2 h-full bg-white flex flex-col justify-between p-12 pb-24">
-        <div></div>
-        
-        <div className="flex flex-col items-end">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3 }}
-            className="w-32 h-32 mb-8 overflow-hidden"
-          >
-            <img
-              src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=300&h=300&fit=crop"
-              alt="Thumbnail"
-              className="w-full h-full object-cover"
-            />
-          </motion.div>
-        </div>
-
+      <div className="absolute right-0 top-0 w-1/2 h-full bg-white flex flex-col justify-end p-12 pb-24">
         <motion.h1
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -269,6 +252,19 @@ function HeroPage() {
           VOGUE
         </motion.h1>
       </div>
+
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.3 }}
+        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 overflow-hidden z-10"
+      >
+        <img
+          src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=300&h=300&fit=crop"
+          alt="Thumbnail"
+          className="w-full h-full object-cover"
+        />
+      </motion.div>
     </div>
   );
 }
