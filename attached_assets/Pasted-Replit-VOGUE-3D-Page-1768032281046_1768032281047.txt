@@ -1,0 +1,69 @@
+Replit에서 실행 가능한 웹 프로젝트를 만들어줘.
+
+목표:
+VOGUE 매거진 감성의 웹 리디자인.
+메인("/")은 "풀스크린 매거진을 한 장씩 넘기는 3D 페이지 플립(Page Flip)" 인터랙션이 핵심이다.
+마우스 휠(또는 트랙패드) 스크롤 1번 입력마다 페이지가 1장씩 넘어가야 한다.
+서브페이지(/fashion 등)는 일반적인 세로 스크롤 페이지로 구현한다.
+
+기술 스택:
+- React + Vite + TypeScript
+- Tailwind CSS
+- Framer Motion 사용 가능(선택). 단, 3D transform은 CSS 기반으로 구현해도 됨.
+- React Router
+
+라우팅:
+1) "/" = 메인(페이지 플립 형태의 슬라이드/페이지 스택)
+2) "/fashion", "/beauty", "/life", "/culture", "/video" = 서브페이지(세로 스크롤)
+3) 서브카테고리 라우트:
+   - /fashion/insights, /fashion/items, /fashion/style, /fashion/editorial
+   - /beauty/guide, /beauty/wellness, /beauty/editorial
+   - /life/life, /life/travel, /life/food
+   - /culture/art, /culture/entertainment, /culture/people (people는 Focus 강조)
+   - /video/list
+
+메인 페이지(가장 중요: 진짜 페이지 넘김):
+- 전체 화면(100vw, 100vh)을 한 장의 종이(page)처럼 보이게 한다.
+- 페이지는 총 6장:
+  0) HERO (VOGUE 로고 + 큰 비주얼 + 타이포)
+  1) FASHION
+  2) BEAUTY
+  3) LIFE
+  4) CULTURE (편집 레이아웃/콜라주 느낌, Focus 강조)
+  5) VIDEO (리스트/썸네일 강조)
+- 전환 인터랙션:
+  - 마우스 휠 아래 = 다음 페이지로 "책장 넘기듯" 넘어감
+  - 마우스 휠 위 = 이전 페이지로 되돌림
+  - 스크롤을 일반 세로 스크롤로 처리하지 말고, wheel 입력을 페이지 넘김 트리거로 변환
+  - 트랙패드 과민 방지: 800ms 정도 '전환 잠금(lock)'을 두어 연속 전환 방지
+- 3D Page Flip 구현 요구:
+  - CSS 3D transform 사용: perspective + transform-style: preserve-3d
+  - 페이지는 '오른쪽에서 왼쪽으로 넘기는' 느낌(우측이 접혀 넘어가며 다음 페이지가 드러남)
+  - 넘김 중에는 종이의 앞면/뒷면(backface-visibility) 처리
+  - 페이지 그림자/하이라이트로 종이 두께감 표현(과하지 않게)
+  - 애니메이션은 easing이 있는 자연스러운 곡선(예: cubic-bezier)
+  - 성능 고려: will-change: transform, 불필요한 리렌더 최소화
+- 접근성/폴백:
+  - 키보드로도 넘김 가능(←/→ 또는 ↑/↓)
+  - 모바일(터치)에서는 swipe로 넘김 또는 단순 fade/slide 폴백(둘 중 하나 선택해서 구현)
+
+하단 고정 네비게이션(레퍼런스처럼):
+- Fashion / Beauty / Life / Culture / Video 를 하단에 고정
+- 현재 페이지 표시(underline 또는 dot)
+- 클릭 동작:
+  - 메인("/")에서는 해당 페이지로 즉시 점프(플립 애니메이션으로 이동)
+  - 다른 라우트에서는 해당 섹션 서브페이지(/fashion 등)로 이동
+
+서브페이지(세로 스크롤):
+- 매거진형 불균형 그리드(큰 이미지+작은 카드 혼합, 여백 넉넉하게)
+- 상단: 대형 헤드라인 + 서브카테고리 탭/필터
+- 섹션별 더미 데이터 8~12개
+- 카드 hover: 이미지 확대 + 미묘한 색 변화
+- 카드 클릭: 임시 상세 라우트(/fashion/article/:slug 등) 연결(더미 상세)
+
+프로젝트 구조 요구:
+- src/pages: HomeFlip, Fashion, Beauty, Life, Culture, Video, ArticleDetail 등
+- src/components: FlipBook, Page, BottomNav, CategoryTabs, ArticleCard 등
+- src/data: 더미데이터(ts/json)
+- 실행하면 바로 "3D 페이지 넘김"이 작동하고, 하단 네비도 동작해야 한다.
+- 코드는 주석 포함, 컴포넌트 분리 깔끔하게 작성한다.
