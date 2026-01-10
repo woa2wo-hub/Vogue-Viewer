@@ -74,7 +74,7 @@ export function TopNav() {
                   ))}
                 </ul>
 
-                <button className="px-5 py-2 bg-white text-black text-xs font-bold tracking-[0.15em] uppercase hover:bg-yellow-400 transition-colors duration-300">
+                <button className="px-5 py-2 bg-white text-black text-xs font-bold tracking-[0.15em] uppercase hover:bg-black hover:text-white border border-white transition-colors duration-300">
                   Subscribe
                 </button>
               </div>
