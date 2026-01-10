@@ -34,10 +34,10 @@ export function CustomCursor() {
     <motion.div
       className="fixed pointer-events-none z-[9999] rounded-full"
       style={{
-        width: '100px',
-        height: '100px',
-        left: position.x - 50,
-        top: position.y - 50,
+        width: '75px',
+        height: '75px',
+        left: position.x - 37.5,
+        top: position.y - 37.5,
         backgroundColor: 'white',
         mixBlendMode: 'difference',
       }}
