@@ -305,9 +305,87 @@ function FashionPage({ onExplore }: { onExplore: () => void }) {
   );
 }
 
+function CategoryPill({ 
+  videoSrc, 
+  imageSrc 
+}: { 
+  videoSrc: string; 
+  imageSrc: string;
+}) {
+  const [isHovered, setIsHovered] = useState(false);
+  
+  return (
+    <div 
+      className="w-56 h-20 rounded-full overflow-hidden relative"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
+      <img
+        src={imageSrc}
+        alt=""
+        className={`absolute inset-0 w-full h-full object-cover grayscale transition-opacity duration-300 ${isHovered ? 'opacity-0' : 'opacity-100'}`}
+      />
+      {isHovered && (
+        <video
+          className="absolute inset-0 w-full h-full object-cover"
+          autoPlay
+          muted
+          loop
+          playsInline
+        >
+          <source src={videoSrc} type="video/mp4" />
+        </video>
+      )}
+    </div>
+  );
+}
+
+function PolaroidImages() {
+  const [isHovered, setIsHovered] = useState(false);
+  const images = [
+    'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=140&fit=crop',
+    'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&h=140&fit=crop',
+    'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=100&h=140&fit=crop',
+    'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=100&h=140&fit=crop',
+    'https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=100&h=140&fit=crop',
+  ];
+
+  return (
+    <div 
+      className="flex gap-1 relative"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
+      {!isHovered ? (
+        images.map((img, i) => (
+          <div key={i} className="w-14 h-20 bg-white p-1 shadow-md">
+            <img
+              src={img}
+              alt=""
+              className="w-full h-full object-cover"
+            />
+          </div>
+        ))
+      ) : (
+        <div className="w-72 h-20 rounded-lg overflow-hidden">
+          <video
+            className="w-full h-full object-cover"
+            autoPlay
+            muted
+            loop
+            playsInline
+          >
+            <source src="https://cdn.coverr.co/videos/coverr-models-backstage-2271/1080p.mp4" type="video/mp4" />
+          </video>
+        </div>
+      )}
+    </div>
+  );
+}
+
 function CategoriesPage({ onExplore }: { onExplore: (path: string) => void }) {
   return (
-    <div className="relative w-full h-full bg-white pb-24">
+    <div className="relative w-full h-full bg-white">
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -319,81 +397,61 @@ function CategoriesPage({ onExplore }: { onExplore: (path: string) => void }) {
         </span>
       </motion.div>
 
-      <div className="h-full flex flex-col justify-center px-12 md:px-24">
-        <div className="grid grid-cols-2 gap-8 md:gap-12">
+      <div className="h-full flex flex-col justify-center px-12 md:px-20">
+        <div className="space-y-12">
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
-            className="flex items-center gap-6 cursor-pointer group"
-            onClick={() => onExplore('/fashion')}
+            className="flex items-center justify-between"
           >
-            <h2 className="font-display text-5xl md:text-7xl font-bold tracking-tight group-hover:text-black/70 transition-colors">
+            <h2 
+              className="font-display text-5xl md:text-7xl font-black tracking-tight cursor-pointer hover:text-black/60 transition-colors"
+              onClick={() => onExplore('/fashion')}
+            >
               FASHION
             </h2>
-            <div className="w-40 h-16 rounded-full overflow-hidden">
-              <img
-                src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=400&h=160&fit=crop"
-                alt="Fashion"
-                className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
+            <div className="cursor-pointer" onClick={() => onExplore('/fashion')}>
+              <CategoryPill 
+                imageSrc="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=500&h=180&fit=crop"
+                videoSrc="https://cdn.coverr.co/videos/coverr-woman-in-a-photoshoot-5169/1080p.mp4"
               />
             </div>
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            animate={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4 }}
-            className="flex items-center justify-end gap-6 cursor-pointer group"
-            onClick={() => onExplore('/beauty')}
+            className="flex items-center justify-between"
           >
-            <div className="w-40 h-16 rounded-full overflow-hidden">
-              <img
-                src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=400&h=160&fit=crop"
-                alt="Beauty"
-                className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
-              />
+            <div className="cursor-pointer" onClick={() => onExplore('/beauty')}>
+              <PolaroidImages />
             </div>
-            <h2 className="font-display text-5xl md:text-7xl font-bold tracking-tight group-hover:text-black/70 transition-colors">
+            <h2 
+              className="font-display text-5xl md:text-7xl font-black tracking-tight cursor-pointer hover:text-black/60 transition-colors"
+              onClick={() => onExplore('/beauty')}
+            >
               BEAUTY
             </h2>
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5 }}
-            className="flex items-center gap-6 cursor-pointer group"
-            onClick={() => onExplore('/life')}
+            className="flex items-center justify-between"
           >
-            <div className="flex gap-1 w-48">
-              {[1, 2, 3, 4].map((i) => (
-                <div key={i} className="w-12 h-16 overflow-hidden">
-                  <img
-                    src={`https://images.unsplash.com/photo-151588665761${i}-9f3515b0c78f?w=100&h=140&fit=crop`}
-                    alt=""
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-              ))}
-            </div>
-            <h2 className="font-display text-5xl md:text-7xl font-bold tracking-tight group-hover:text-black/70 transition-colors">
+            <h2 
+              className="font-display text-5xl md:text-7xl font-black tracking-tight cursor-pointer hover:text-black/60 transition-colors"
+              onClick={() => onExplore('/life')}
+            >
               LIVING
             </h2>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.6 }}
-            className="flex items-center justify-end gap-6 cursor-pointer group col-start-2"
-            onClick={() => onExplore('/life')}
-          >
-            <div className="w-48 h-20 rounded-full overflow-hidden">
-              <img
-                src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=400&h=160&fit=crop"
-                alt="Living"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            <div className="cursor-pointer" onClick={() => onExplore('/life')}>
+              <CategoryPill 
+                imageSrc="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=500&h=180&fit=crop"
+                videoSrc="https://cdn.coverr.co/videos/coverr-a-woman-walking-on-a-field-7447/1080p.mp4"
               />
             </div>
           </motion.div>
