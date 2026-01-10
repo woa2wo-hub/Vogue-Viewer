@@ -406,7 +406,7 @@ function CategoriesPage({ onExplore }: { onExplore: (path: string) => void }) {
         initial={{ opacity: 0, x: -30 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ delay: 0.3 }}
-        className="absolute top-[18%] left-[12%]"
+        className="absolute top-[22%] left-[18%]"
       >
         <h2 
           className="font-display text-[4.5vw] font-black tracking-tight cursor-pointer hover:text-black/60 transition-colors"
@@ -420,7 +420,7 @@ function CategoriesPage({ onExplore }: { onExplore: (path: string) => void }) {
         initial={{ opacity: 0, x: 30 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ delay: 0.35 }}
-        className="absolute top-[15%] right-[8%] cursor-pointer"
+        className="absolute top-[20%] right-[15%] cursor-pointer"
         onClick={() => onExplore('/fashion')}
       >
         <CategoryPill 
@@ -435,7 +435,7 @@ function CategoriesPage({ onExplore }: { onExplore: (path: string) => void }) {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.4 }}
-        className="absolute top-[38%] left-[8%] cursor-pointer"
+        className="absolute top-[42%] left-[15%] cursor-pointer"
         onClick={() => onExplore('/beauty')}
       >
         <PolaroidImages />
@@ -445,7 +445,7 @@ function CategoriesPage({ onExplore }: { onExplore: (path: string) => void }) {
         initial={{ opacity: 0, x: 30 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ delay: 0.45 }}
-        className="absolute top-[42%] right-[10%]"
+        className="absolute top-[45%] right-[18%]"
       >
         <h2 
           className="font-display text-[4.5vw] font-black tracking-tight cursor-pointer hover:text-black/60 transition-colors"
@@ -459,7 +459,7 @@ function CategoriesPage({ onExplore }: { onExplore: (path: string) => void }) {
         initial={{ opacity: 0, x: -30 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ delay: 0.5 }}
-        className="absolute top-[62%] left-[8%]"
+        className="absolute top-[65%] left-[15%]"
       >
         <h2 
           className="font-display text-[4.5vw] font-black tracking-tight cursor-pointer hover:text-black/60 transition-colors"
@@ -473,7 +473,7 @@ function CategoriesPage({ onExplore }: { onExplore: (path: string) => void }) {
         initial={{ opacity: 0, x: 30 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ delay: 0.55 }}
-        className="absolute top-[65%] right-[5%] cursor-pointer"
+        className="absolute top-[68%] right-[12%] cursor-pointer"
         onClick={() => onExplore('/life')}
       >
         <CategoryPill 
