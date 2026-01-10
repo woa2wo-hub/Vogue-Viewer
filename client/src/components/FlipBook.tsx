@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLocation } from 'wouter';
 import { BottomNav } from './BottomNav';
@@ -14,58 +14,56 @@ const pages = [
 
 export function FlipBook() {
   const [currentPage, setCurrentPage] = useState(0);
-  const [isAnimating, setIsAnimating] = useState(false);
   const [direction, setDirection] = useState<'forward' | 'backward'>('forward');
   const [, setLocation] = useLocation();
   const containerRef = useRef<HTMLDivElement>(null);
-  const lockTimeout = useRef<NodeJS.Timeout | null>(null);
+  const isAnimatingRef = useRef(false);
+  const currentPageRef = useRef(0);
 
-  const goToPage = useCallback((targetPage: number, animate = true) => {
-    if (isAnimating || targetPage === currentPage) return;
+  currentPageRef.current = currentPage;
+
+  const goToPage = (targetPage: number) => {
+    if (isAnimatingRef.current) return;
+    if (targetPage === currentPageRef.current) return;
     if (targetPage < 0 || targetPage >= pages.length) return;
 
-    setDirection(targetPage > currentPage ? 'forward' : 'backward');
-    if (animate) {
-      setIsAnimating(true);
-      lockTimeout.current = setTimeout(() => {
-        setIsAnimating(false);
-      }, 800);
-    }
+    setDirection(targetPage > currentPageRef.current ? 'forward' : 'backward');
+    isAnimatingRef.current = true;
     setCurrentPage(targetPage);
-  }, [currentPage, isAnimating]);
-
-  const nextPage = useCallback(() => {
-    if (currentPage < pages.length - 1) {
-      goToPage(currentPage + 1);
-    }
-  }, [currentPage, goToPage]);
-
-  const prevPage = useCallback(() => {
-    if (currentPage > 0) {
-      goToPage(currentPage - 1);
-    }
-  }, [currentPage, goToPage]);
+    
+    setTimeout(() => {
+      isAnimatingRef.current = false;
+    }, 800);
+  };
 
   useEffect(() => {
     const handleWheel = (e: WheelEvent) => {
       e.preventDefault();
-      if (isAnimating) return;
+      if (isAnimatingRef.current) return;
 
-      if (e.deltaY > 30) {
-        nextPage();
-      } else if (e.deltaY < -30) {
-        prevPage();
+      if (e.deltaY > 20) {
+        const next = currentPageRef.current + 1;
+        if (next < pages.length) {
+          goToPage(next);
+        }
+      } else if (e.deltaY < -20) {
+        const prev = currentPageRef.current - 1;
+        if (prev >= 0) {
+          goToPage(prev);
+        }
       }
     };
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (isAnimating) return;
+      if (isAnimatingRef.current) return;
       if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
         e.preventDefault();
-        nextPage();
+        const next = currentPageRef.current + 1;
+        if (next < pages.length) goToPage(next);
       } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
         e.preventDefault();
-        prevPage();
+        const prev = currentPageRef.current - 1;
+        if (prev >= 0) goToPage(prev);
       }
     };
 
@@ -75,12 +73,14 @@ export function FlipBook() {
     };
 
     const handleTouchEnd = (e: TouchEvent) => {
-      if (isAnimating) return;
+      if (isAnimatingRef.current) return;
       const deltaY = touchStartY - e.changedTouches[0].clientY;
       if (deltaY > 50) {
-        nextPage();
+        const next = currentPageRef.current + 1;
+        if (next < pages.length) goToPage(next);
       } else if (deltaY < -50) {
-        prevPage();
+        const prev = currentPageRef.current - 1;
+        if (prev >= 0) goToPage(prev);
       }
     };
 
@@ -99,9 +99,8 @@ export function FlipBook() {
         container.removeEventListener('touchend', handleTouchEnd);
       }
       window.removeEventListener('keydown', handleKeyDown);
-      if (lockTimeout.current) clearTimeout(lockTimeout.current);
     };
-  }, [isAnimating, nextPage, prevPage]);
+  }, []);
 
   const handleNavigate = (index: number) => {
     const navMapping: Record<number, number> = {
