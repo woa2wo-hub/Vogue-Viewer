@@ -29,7 +29,7 @@ export function SubpageLayout({ category, title, articles, headerColor = '#0a5c4
   const pictorialArticles = articles.filter(a => a.featured || a.size === 'large').slice(0, 5);
 
   return (
-    <div className="min-h-screen bg-white" data-testid={`${category}-page`}>
+    <div className="min-h-screen bg-white overflow-y-auto" data-testid={`${category}-page`}>
       <div
         className="fixed top-0 left-0 right-0 h-12 z-[60]"
         onMouseEnter={() => setIsNavVisible(true)}
