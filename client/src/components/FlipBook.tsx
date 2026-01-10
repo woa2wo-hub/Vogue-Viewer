@@ -102,10 +102,6 @@ export function FlipBook() {
     };
   }, []);
 
-  const handleNavigate = (index: number) => {
-    goToPage(index);
-  };
-
   const handleExplore = (path?: string) => {
     if (path) {
       setLocation(path);
@@ -178,11 +174,7 @@ export function FlipBook() {
         ))}
       </div>
 
-      <TopNav
-        currentPage={currentPage}
-        onNavigate={handleNavigate}
-        isFlipMode={true}
-      />
+      <TopNav />
     </div>
   );
 }

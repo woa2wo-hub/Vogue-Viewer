@@ -31,7 +31,7 @@ export function SubpageLayout({ category, title, articles, headerColor = '#0a5c4
   return (
     <div className="min-h-screen bg-white" data-testid={`${category}-page`}>
       <div
-        className="fixed top-0 left-0 right-0 h-16 z-50"
+        className="fixed top-0 left-0 right-0 h-24 z-50"
         onMouseEnter={() => setIsNavVisible(true)}
         onMouseLeave={() => setIsNavVisible(false)}
       >

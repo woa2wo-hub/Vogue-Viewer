@@ -2,43 +2,30 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLocation } from 'wouter';
 
-interface TopNavProps {
-  currentPage?: number;
-  onNavigate?: (index: number) => void;
-  isFlipMode?: boolean;
-}
-
 const navItems = [
-  { name: 'Fashion', path: '/fashion', pageIndex: 1 },
-  { name: 'Beauty', path: '/beauty', pageIndex: 3 },
-  { name: 'Life', path: '/life', pageIndex: 2 },
-  { name: 'Culture', path: '/culture', pageIndex: 4 },
-  { name: 'Video', path: '/video', pageIndex: 5 },
+  { name: 'Fashion', path: '/fashion' },
+  { name: 'Beauty', path: '/beauty' },
+  { name: 'Life', path: '/life' },
+  { name: 'Culture', path: '/culture' },
+  { name: 'Video', path: '/video' },
 ];
 
-export function TopNav({ currentPage = 0, onNavigate, isFlipMode = false }: TopNavProps) {
+export function TopNav() {
   const [isVisible, setIsVisible] = useState(false);
   const [location, setLocation] = useLocation();
 
   const handleClick = (item: typeof navItems[0]) => {
-    if (isFlipMode && onNavigate) {
-      onNavigate(item.pageIndex);
-    } else {
-      setLocation(item.path);
-    }
+    setLocation(item.path);
   };
 
   const isActive = (item: typeof navItems[0]) => {
-    if (isFlipMode) {
-      return currentPage === item.pageIndex;
-    }
     return location.startsWith(item.path);
   };
 
   return (
     <>
       <div
-        className="fixed top-0 left-0 right-0 h-16 z-50"
+        className="fixed top-0 left-0 right-0 h-24 z-50"
         onMouseEnter={() => setIsVisible(true)}
         onMouseLeave={() => setIsVisible(false)}
         data-testid="top-nav-trigger"
