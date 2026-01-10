@@ -502,19 +502,98 @@ function CategoriesPage({ onExplore }: { onExplore: (path: string) => void }) {
 }
 
 function BeautyPage({ onExplore }: { onExplore: () => void }) {
+  const [stamps, setStamps] = useState<Array<{id: number; x: number; y: number; image: string; rotation: number; scale: number}>>([]);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const lastStampTime = useRef(0);
+  const stampId = useRef(0);
+  
+  const stampImages = [
+    'https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=120&h=120&fit=crop',
+    'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=120&h=120&fit=crop',
+    'https://images.unsplash.com/photo-1591561954557-26941169b49e?w=120&h=120&fit=crop',
+    'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=120&h=120&fit=crop',
+    'https://images.unsplash.com/photo-1605733160314-4fc7dac4bb16?w=120&h=120&fit=crop',
+    'https://images.unsplash.com/photo-1594223274512-ad4803739b7c?w=120&h=120&fit=crop',
+  ];
+
+  const handleMouseMove = (e: React.MouseEvent) => {
+    const now = Date.now();
+    if (now - lastStampTime.current < 150) return;
+    
+    const rect = containerRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    
+    lastStampTime.current = now;
+    stampId.current += 1;
+    
+    const newStamp = {
+      id: stampId.current,
+      x,
+      y,
+      image: stampImages[Math.floor(Math.random() * stampImages.length)],
+      rotation: Math.random() * 40 - 20,
+      scale: 0.7 + Math.random() * 0.5,
+    };
+    
+    setStamps(prev => [...prev.slice(-15), newStamp]);
+  };
+
   return (
-    <div className="relative w-full h-full cursor-pointer" onClick={onExplore}>
+    <div 
+      ref={containerRef}
+      className="relative w-full h-full cursor-pointer overflow-hidden" 
+      onClick={onExplore}
+      onMouseMove={handleMouseMove}
+    >
       <img
         src="/beauty-page.png"
         alt="Beauty editorial"
         className="absolute inset-0 w-full h-full object-cover"
       />
 
+      {stamps.map((stamp, index) => (
+        <motion.div
+          key={stamp.id}
+          initial={{ opacity: 0, scale: 0, rotate: stamp.rotation - 20 }}
+          animate={{ opacity: 0.9, scale: stamp.scale, rotate: stamp.rotation }}
+          exit={{ opacity: 0 }}
+          transition={{ 
+            type: "spring",
+            stiffness: 300,
+            damping: 20,
+            duration: 0.4 
+          }}
+          className="absolute pointer-events-none"
+          style={{
+            left: stamp.x,
+            top: stamp.y,
+            transform: 'translate(-50%, -50%)',
+            zIndex: index + 1,
+          }}
+        >
+          <div 
+            className="w-20 h-20 rounded-lg overflow-hidden shadow-xl border-4 border-white"
+            style={{ 
+              filter: 'contrast(1.1) saturate(1.2)',
+            }}
+          >
+            <img
+              src={stamp.image}
+              alt=""
+              className="w-full h-full object-cover"
+            />
+          </div>
+        </motion.div>
+      ))}
+
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.2 }}
-        className="absolute top-8 left-8"
+        className="absolute top-8 left-8 z-50"
       >
         <span className="font-display text-2xl font-bold text-white tracking-[0.1em]">
           VOGUE
