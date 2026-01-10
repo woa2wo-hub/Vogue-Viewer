@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VOGUE Magazine</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app">
+    <!-- Custom Cursor -->
+    <div class="custom-cursor" id="cursor"></div>
+    
+    <!-- FlipBook Container -->
+    <div class="flipbook" id="flipbook">
+      
+      <!-- Page 1: Hero -->
+      <div class="page page-1 active" data-page="1">
+        <div class="hero-left">
+          <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=800&h=1200&fit=crop" alt="Fashion">
+        </div>
+        <div class="hero-right"></div>
+        <div class="hero-thumbnail">
+          <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=300&h=300&fit=crop" alt="Thumbnail">
+        </div>
+        <h1 class="hero-logo">VOGUE</h1>
+      </div>
+
+      <!-- Page 2: Fashion -->
+      <div class="page page-2" data-page="2">
+        <div class="fashion-content">
+          <span class="fashion-label">VOGUE</span>
+          <h1 class="fashion-title">FASHION</h1>
+          <p class="fashion-desc">The New Spring Collection</p>
+          <div class="fashion-image-container">
+            <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=600&h=800&fit=crop" alt="Fashion" class="fashion-image">
+            <video class="fashion-video" muted loop>
+              <source src="https://cdn.coverr.co/videos/coverr-woman-in-a-photoshoot-5169/1080p.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+      </div>
+
+      <!-- Page 3: Categories -->
+      <div class="page page-3" data-page="3">
+        <span class="cat-logo">VOGUE</span>
+        <div class="cat-item cat-fashion">FASHION</div>
+        <div class="cat-item cat-beauty">BEAUTY</div>
+        <div class="cat-item cat-culture">CULTURE</div>
+        <div class="cat-item cat-living">LIVING</div>
+      </div>
+
+      <!-- Page 4: Beauty -->
+      <div class="page page-4" data-page="4">
+        <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=1200&h=800&fit=crop" alt="Beauty" class="beauty-bg">
+        <span class="beauty-logo">VOGUE</span>
+        <div class="stamp-container" id="stampContainer"></div>
+      </div>
+
+      <!-- Page 5: Culture -->
+      <div class="page page-5" data-page="5">
+        <div class="culture-card" data-index="0" style="top: 8%; left: 5%; background: #af272f;">
+          <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=600&h=800&fit=crop" alt="">
+          <div class="card-info">
+            <span>2025.11 | POP-UP</span>
+            <h3>THE MACALLAN 360</h3>
+          </div>
+        </div>
+        <div class="culture-card" data-index="1" style="top: 20%; left: 35%; background: #1c8078;">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&h=800&fit=crop" alt="">
+          <div class="card-info">
+            <span>2025.11 | POP-UP</span>
+            <h3>HANA X G-DRAGON</h3>
+          </div>
+        </div>
+        <div class="culture-card" data-index="2" style="top: 35%; right: 5%; background: #174398;">
+          <img src="https://images.unsplash.com/photo-1611923134239-b9be5816e23c?w=600&h=800&fit=crop" alt="">
+          <div class="card-info">
+            <span>2025.09 | POP-UP</span>
+            <h3>MURAKAMI X CASETIFY</h3>
+          </div>
+        </div>
+      </div>
+
+      <!-- Page 6: Video -->
+      <div class="page page-6" data-page="6">
+        <h1 class="video-title">VIDEO</h1>
+        <div class="video-phone">
+          <div class="video-list">
+            <p class="video-item active">Troya</p>
+            <p class="video-item">Versace Fragrance</p>
+            <p class="video-item">Hermès Ski</p>
+            <p class="video-item">Dior Rouge</p>
+            <p class="video-item">Vogue The Independents</p>
+            <p class="video-item">Louis Vuitton Cruise</p>
+            <p class="video-item">Jacquemus</p>
+          </div>
+          <div class="video-thumbnails" id="videoThumbnails">
+            <div class="video-thumb" data-index="0">
+              <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=640&h=360&fit=crop" alt="">
+            </div>
+            <div class="video-thumb" data-index="1">
+              <img src="https://images.unsplash.com/photo-1558171813-4c088753af8f?w=640&h=360&fit=crop" alt="">
+            </div>
+            <div class="video-thumb" data-index="2">
+              <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=640&h=360&fit=crop" alt="">
+            </div>
+            <div class="video-thumb" data-index="3">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=640&h=360&fit=crop" alt="">
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Page Indicator -->
+    <div class="page-indicator">
+      <span class="current-page">01</span>
+      <span class="divider">/</span>
+      <span class="total-pages">06</span>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

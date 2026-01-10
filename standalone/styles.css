@@ -1,0 +1,486 @@
+/* ========================================
+   VOGUE Magazine - Global Styles
+   ======================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Playfair Display', serif;
+  overflow: hidden;
+  background: #000;
+  cursor: none;
+}
+
+/* ========================================
+   Custom Cursor
+   ======================================== */
+
+.custom-cursor {
+  position: fixed;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #000;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: difference;
+  transition: transform 0.15s ease-out;
+}
+
+.custom-cursor::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 4px;
+  height: 4px;
+  background: #000;
+  border-radius: 50%;
+}
+
+.custom-cursor.inverted {
+  border-color: #fff;
+}
+
+.custom-cursor.inverted::after {
+  background: #fff;
+}
+
+/* ========================================
+   FlipBook Container
+   ======================================== */
+
+.flipbook {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+}
+
+.page {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.page.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.page.exit-left {
+  transform: translateX(-100%);
+}
+
+.page.exit-right {
+  transform: translateX(100%);
+}
+
+/* ========================================
+   Page 1: Hero
+   ======================================== */
+
+.page-1 {
+  display: flex;
+  background: #fff;
+}
+
+.hero-left {
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.hero-left img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-right {
+  width: 50%;
+  height: 100%;
+  background: #fff;
+}
+
+.hero-logo {
+  position: absolute;
+  left: 75%;
+  bottom: 32px;
+  transform: translateX(-50%);
+  font-size: 12vw;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #000;
+  z-index: 10;
+}
+
+.hero-thumbnail {
+  position: absolute;
+  left: 75%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 128px;
+  height: 128px;
+  overflow: hidden;
+  z-index: 10;
+}
+
+.hero-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ========================================
+   Page 2: Fashion
+   ======================================== */
+
+.page-2 {
+  background: linear-gradient(135deg, #1a1a1a 0%, #000 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fashion-content {
+  text-align: center;
+  color: #fff;
+}
+
+.fashion-label {
+  font-size: 14px;
+  letter-spacing: 0.2em;
+  opacity: 0.5;
+}
+
+.fashion-title {
+  font-size: 8vw;
+  font-weight: 900;
+  margin: 20px 0;
+  letter-spacing: 0.1em;
+}
+
+.fashion-desc {
+  font-size: 18px;
+  opacity: 0.7;
+  margin-bottom: 40px;
+}
+
+.fashion-image-container {
+  position: relative;
+  width: 300px;
+  height: 400px;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.fashion-image,
+.fashion-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.3s ease;
+}
+
+.fashion-video {
+  opacity: 0;
+}
+
+.fashion-image-container:hover .fashion-image {
+  opacity: 0;
+}
+
+.fashion-image-container:hover .fashion-video {
+  opacity: 1;
+}
+
+/* ========================================
+   Page 3: Categories
+   ======================================== */
+
+.page-3 {
+  background: #fff;
+  position: relative;
+}
+
+.cat-logo {
+  position: absolute;
+  top: 24px;
+  left: 32px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.cat-item {
+  position: absolute;
+  font-size: 4vw;
+  font-weight: 900;
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+}
+
+.cat-item:hover {
+  opacity: 0.6;
+}
+
+.cat-fashion {
+  top: 22%;
+  left: 25%;
+}
+
+.cat-beauty {
+  top: 45%;
+  right: 25%;
+}
+
+.cat-culture {
+  top: 68%;
+  left: 22%;
+}
+
+.cat-living {
+  top: 68%;
+  right: 20%;
+}
+
+/* ========================================
+   Page 4: Beauty (Stamp Trail)
+   ======================================== */
+
+.page-4 {
+  position: relative;
+  overflow: hidden;
+}
+
+.beauty-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.beauty-logo {
+  position: absolute;
+  top: 32px;
+  left: 32px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.1em;
+  z-index: 50;
+}
+
+.stamp-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.stamp {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  animation: stampAppear 0.4s ease-out forwards;
+  transform: translate(-50%, -50%) scale(0);
+}
+
+.stamp img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@keyframes stampAppear {
+  to {
+    transform: translate(-50%, -50%) scale(1) rotate(var(--rotation));
+  }
+}
+
+/* ========================================
+   Page 5: Culture (Expanding Cards)
+   ======================================== */
+
+.page-5 {
+  background: #000;
+  position: relative;
+}
+
+.culture-card {
+  position: absolute;
+  width: 180px;
+  height: 240px;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.6s ease, width 0.6s ease, height 0.6s ease;
+  cursor: pointer;
+}
+
+.culture-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.culture-card .card-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 16px;
+  background: linear-gradient(transparent, rgba(0,0,0,0.8));
+  color: #fff;
+}
+
+.culture-card .card-info span {
+  font-size: 10px;
+  opacity: 0.7;
+}
+
+.culture-card .card-info h3 {
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+.culture-card.expanded {
+  width: 280px;
+  height: 360px;
+  z-index: 10;
+}
+
+/* ========================================
+   Page 6: Video (Phone Carousel)
+   ======================================== */
+
+.page-6 {
+  background: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+.video-title {
+  position: absolute;
+  top: 32px;
+  left: 40px;
+  font-size: 7vw;
+  font-weight: 700;
+}
+
+.video-phone {
+  position: absolute;
+  top: 15%;
+  left: 8%;
+  width: 85%;
+  height: 70%;
+  border: 1px solid rgba(0,0,0,0.1);
+  border-radius: 32px;
+  background: #fff;
+  display: flex;
+  overflow: hidden;
+}
+
+.video-list {
+  width: 35%;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+
+.video-item {
+  font-size: 14px;
+  color: rgba(0,0,0,0.3);
+  font-style: italic;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.video-item.active {
+  color: #000;
+  font-weight: 700;
+  font-style: normal;
+}
+
+.video-item:hover {
+  opacity: 0.8;
+}
+
+.video-thumbnails {
+  width: 65%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.video-thumb {
+  position: absolute;
+  width: 75%;
+  aspect-ratio: 16/9;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  transition: all 0.4s ease-out;
+}
+
+.video-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ========================================
+   Page Indicator
+   ======================================== */
+
+.page-indicator {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #666;
+  z-index: 100;
+}
+
+.current-page {
+  font-weight: 700;
+  color: #000;
+}
+
+/* ========================================
+   Animations
+   ======================================== */
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.6s ease forwards;
+}
