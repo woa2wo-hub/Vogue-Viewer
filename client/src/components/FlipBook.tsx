@@ -822,10 +822,9 @@ function VideoPage({ onExplore }: { onExplore: () => void }) {
         VIDEO
       </motion.h1>
 
-      <div className="absolute top-[15%] left-[8%] w-[55%] h-[70%]">
+      <div className="absolute top-[15%] left-[8%] w-[50%] h-[70%]">
         <div 
           className="w-full h-full rounded-[2rem] border-2 border-black/10 bg-white overflow-hidden flex"
-          style={{ aspectRatio: '16/9' }}
         >
           <div className="w-[45%] h-full p-6 flex flex-col justify-center">
             <div className="space-y-2">
@@ -846,7 +845,7 @@ function VideoPage({ onExplore }: { onExplore: () => void }) {
             </div>
           </div>
           
-          <div className="w-[55%] h-full relative overflow-hidden">
+          <div className="w-[55%] h-full relative">
             <AnimatePresence mode="wait">
               <motion.div
                 key={currentIndex}
@@ -867,20 +866,20 @@ function VideoPage({ onExplore }: { onExplore: () => void }) {
         </div>
       </div>
 
-      <div className="absolute top-[10%] right-[5%] w-[28%]">
+      <div className="absolute top-[12%] right-[3%] w-[32%]" style={{ height: '85%' }}>
         {[0, 1, 2, 3].map((offset) => {
           const idx = (currentIndex + offset) % videos.length;
+          const spacing = 100;
           return (
             <motion.div
               key={`stack-${offset}`}
-              className="absolute w-full overflow-hidden rounded-xl shadow-lg"
+              className="absolute w-full overflow-hidden rounded-xl shadow-xl"
               style={{
-                aspectRatio: '4/5',
+                aspectRatio: '3/4',
+                left: 0,
               }}
               animate={{
-                y: offset * 110,
-                scale: 1 - offset * 0.02,
-                opacity: 1 - offset * 0.15,
+                y: offset * spacing,
                 zIndex: 10 - offset,
               }}
               transition={{ duration: 0.4, ease: 'easeOut' }}
