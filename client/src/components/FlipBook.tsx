@@ -508,12 +508,12 @@ function BeautyPage({ onExplore }: { onExplore: () => void }) {
   const stampId = useRef(0);
   
   const stampImages = [
-    'https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=120&h=120&fit=crop',
-    'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=120&h=120&fit=crop',
-    'https://images.unsplash.com/photo-1591561954557-26941169b49e?w=120&h=120&fit=crop',
-    'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=120&h=120&fit=crop',
-    'https://images.unsplash.com/photo-1605733160314-4fc7dac4bb16?w=120&h=120&fit=crop',
-    'https://images.unsplash.com/photo-1594223274512-ad4803739b7c?w=120&h=120&fit=crop',
+    'https://www.pngplay.com/wp-content/uploads/13/Handbag-PNG-HD-Quality.png',
+    'https://www.pngplay.com/wp-content/uploads/13/Handbag-Transparent-File.png',
+    'https://www.pngplay.com/wp-content/uploads/7/Chanel-Logo-PNG-Photo-Image.png',
+    'https://www.pngplay.com/wp-content/uploads/7/Dior-Logo-PNG-Photo-Image.png',
+    'https://www.pngplay.com/wp-content/uploads/13/Louis-Vuitton-Logo-PNG-Photo-Image.png',
+    'https://www.pngplay.com/wp-content/uploads/13/Gucci-Logo-PNG-HD-Quality.png',
   ];
 
   const handleMouseMove = (e: React.MouseEvent) => {
@@ -574,16 +574,11 @@ function BeautyPage({ onExplore }: { onExplore: () => void }) {
             zIndex: index + 1,
           }}
         >
-          <div 
-            className="w-20 h-20 rounded-lg overflow-hidden shadow-xl border-4 border-white"
-            style={{ 
-              filter: 'contrast(1.1) saturate(1.2)',
-            }}
-          >
+          <div className="w-24 h-24">
             <img
               src={stamp.image}
               alt=""
-              className="w-full h-full object-cover"
+              className="w-full h-full object-contain drop-shadow-lg"
             />
           </div>
         </motion.div>
