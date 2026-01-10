@@ -822,11 +822,11 @@ function VideoPage({ onExplore }: { onExplore: () => void }) {
         VIDEO
       </motion.h1>
 
-      <div className="absolute top-[15%] left-[8%] w-[50%] h-[70%]">
+      <div className="absolute top-[15%] left-[8%] w-[85%] h-[70%]">
         <div 
           className="w-full h-full rounded-[2rem] border-2 border-black/10 bg-white overflow-hidden flex"
         >
-          <div className="w-[45%] h-full p-6 flex flex-col justify-center">
+          <div className="w-[35%] h-full p-6 flex flex-col justify-center">
             <div className="space-y-2">
               {videos.map((video, i) => (
                 <motion.p
@@ -845,53 +845,35 @@ function VideoPage({ onExplore }: { onExplore: () => void }) {
             </div>
           </div>
           
-          <div className="w-[55%] h-full relative">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={currentIndex}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                transition={{ duration: 0.4 }}
-                className="absolute inset-0"
-              >
-                <img
-                  src={videos[currentIndex].image}
-                  alt={videos[currentIndex].title}
-                  className="w-full h-full object-cover"
-                />
-              </motion.div>
-            </AnimatePresence>
+          <div className="w-[65%] h-full relative overflow-visible">
+            {[0, 1, 2, 3].map((offset) => {
+              const idx = (currentIndex + offset) % videos.length;
+              const spacing = 90;
+              return (
+                <motion.div
+                  key={`stack-${offset}`}
+                  className="absolute overflow-hidden rounded-xl shadow-xl"
+                  style={{
+                    width: '55%',
+                    aspectRatio: '3/4',
+                    left: '10%',
+                  }}
+                  animate={{
+                    y: offset * spacing,
+                    zIndex: 10 - offset,
+                  }}
+                  transition={{ duration: 0.4, ease: 'easeOut' }}
+                >
+                  <img
+                    src={videos[idx].image}
+                    alt=""
+                    className="w-full h-full object-cover"
+                  />
+                </motion.div>
+              );
+            })}
           </div>
         </div>
-      </div>
-
-      <div className="absolute top-[12%] right-[3%] w-[32%]" style={{ height: '85%' }}>
-        {[0, 1, 2, 3].map((offset) => {
-          const idx = (currentIndex + offset) % videos.length;
-          const spacing = 100;
-          return (
-            <motion.div
-              key={`stack-${offset}`}
-              className="absolute w-full overflow-hidden rounded-xl shadow-xl"
-              style={{
-                aspectRatio: '3/4',
-                left: 0,
-              }}
-              animate={{
-                y: offset * spacing,
-                zIndex: 10 - offset,
-              }}
-              transition={{ duration: 0.4, ease: 'easeOut' }}
-            >
-              <img
-                src={videos[idx].image}
-                alt=""
-                className="w-full h-full object-cover"
-              />
-            </motion.div>
-          );
-        })}
       </div>
     </div>
   );
