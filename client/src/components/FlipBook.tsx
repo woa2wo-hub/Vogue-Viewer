@@ -508,12 +508,12 @@ function BeautyPage({ onExplore }: { onExplore: () => void }) {
   const stampId = useRef(0);
   
   const stampImages = [
-    'https://www.pngplay.com/wp-content/uploads/13/Handbag-PNG-HD-Quality.png',
-    'https://www.pngplay.com/wp-content/uploads/13/Handbag-Transparent-File.png',
-    'https://www.pngplay.com/wp-content/uploads/7/Chanel-Logo-PNG-Photo-Image.png',
-    'https://www.pngplay.com/wp-content/uploads/7/Dior-Logo-PNG-Photo-Image.png',
-    'https://www.pngplay.com/wp-content/uploads/13/Louis-Vuitton-Logo-PNG-Photo-Image.png',
-    'https://www.pngplay.com/wp-content/uploads/13/Gucci-Logo-PNG-HD-Quality.png',
+    '/stock_images/luxury_handbag_desig_47e6dfd4.jpg',
+    '/stock_images/luxury_handbag_desig_059caa75.jpg',
+    '/stock_images/luxury_handbag_desig_efa438f5.jpg',
+    '/stock_images/luxury_handbag_desig_98885208.jpg',
+    '/stock_images/luxury_handbag_desig_ac5a1a8a.jpg',
+    '/stock_images/luxury_handbag_desig_32e58119.jpg',
   ];
 
   const handleMouseMove = (e: React.MouseEvent) => {
@@ -574,11 +574,11 @@ function BeautyPage({ onExplore }: { onExplore: () => void }) {
             zIndex: index + 1,
           }}
         >
-          <div className="w-24 h-24">
+          <div className="w-20 h-20 rounded-full overflow-hidden shadow-2xl">
             <img
               src={stamp.image}
               alt=""
-              className="w-full h-full object-contain drop-shadow-lg"
+              className="w-full h-full object-cover"
             />
           </div>
         </motion.div>
