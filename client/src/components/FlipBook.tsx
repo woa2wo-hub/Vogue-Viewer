@@ -858,6 +858,36 @@ function VideoPage({ onExplore }: { onExplore: () => void }) {
           </div>
           
           <div className="w-[60%] h-full relative overflow-hidden">
+            {[-1, 1].map((offset) => {
+              const idx = (currentIndex + offset + videos.length) % videos.length;
+              return (
+                <motion.div
+                  key={`preview-${offset}`}
+                  className="absolute rounded-lg overflow-hidden"
+                  style={{
+                    width: '70%',
+                    height: '60%',
+                    top: '50%',
+                    left: '50%',
+                    zIndex: 0,
+                  }}
+                  animate={{
+                    x: offset === -1 ? '-85%' : '15%',
+                    y: '-50%',
+                    scale: 0.7,
+                    opacity: 0.4,
+                  }}
+                  transition={{ duration: 0.4 }}
+                >
+                  <img
+                    src={videos[idx].image}
+                    alt=""
+                    className="w-full h-full object-cover"
+                  />
+                </motion.div>
+              );
+            })}
+            
             <AnimatePresence mode="wait">
               <motion.div
                 key={currentIndex}
@@ -865,7 +895,7 @@ function VideoPage({ onExplore }: { onExplore: () => void }) {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.4 }}
-                className="absolute inset-0"
+                className="absolute inset-0 z-10"
               >
                 <img
                   src={videos[currentIndex].image}
