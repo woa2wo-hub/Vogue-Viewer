@@ -490,12 +490,10 @@ function CategoriesPage({ onExplore }: { onExplore: (path: string) => void }) {
 function BeautyPage({ onExplore }: { onExplore: () => void }) {
   return (
     <div className="relative w-full h-full cursor-pointer" onClick={onExplore}>
-      <div
-        className="absolute inset-0 bg-cover bg-center"
-        style={{
-          backgroundImage: `url(https://images.unsplash.com/photo-1596704017254-9b121068fb31?w=1920&h=1080&fit=crop)`,
-          backgroundColor: '#0a5c4a',
-        }}
+      <img
+        src="/attached_assets/4페이지_1768037088917.png"
+        alt="Beauty editorial"
+        className="absolute inset-0 w-full h-full object-cover"
       />
 
       <motion.div
