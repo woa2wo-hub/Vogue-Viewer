@@ -771,14 +771,14 @@ function VideoPage({ onExplore }: { onExplore: () => void }) {
   const isScrollingRef = useRef(false);
   
   const videos = [
-    { title: 'Troya', image: 'https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=400&h=500&fit=crop' },
-    { title: 'Versace Fragrance', image: 'https://images.unsplash.com/photo-1558171813-4c088753af8f?w=400&h=500&fit=crop' },
-    { title: 'Hermès Ski', image: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?w=400&h=500&fit=crop' },
-    { title: 'Dior Rouge', image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&h=500&fit=crop' },
-    { title: 'Vogue The Independents', image: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?w=400&h=500&fit=crop' },
-    { title: 'Louis Vuitton Cruise', image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&h=500&fit=crop' },
-    { title: 'Jacquemus', image: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=400&h=500&fit=crop' },
-    { title: 'Vogue Pr Da Pra', image: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400&h=500&fit=crop' },
+    { title: 'Troya', image: 'https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=640&h=360&fit=crop' },
+    { title: 'Versace Fragrance', image: 'https://images.unsplash.com/photo-1558171813-4c088753af8f?w=640&h=360&fit=crop' },
+    { title: 'Hermès Ski', image: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?w=640&h=360&fit=crop' },
+    { title: 'Dior Rouge', image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=640&h=360&fit=crop' },
+    { title: 'Vogue The Independents', image: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?w=640&h=360&fit=crop' },
+    { title: 'Louis Vuitton Cruise', image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=640&h=360&fit=crop' },
+    { title: 'Jacquemus', image: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=640&h=360&fit=crop' },
+    { title: 'Vogue Pr Da Pra', image: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=640&h=360&fit=crop' },
   ];
 
   useEffect(() => {
@@ -824,7 +824,7 @@ function VideoPage({ onExplore }: { onExplore: () => void }) {
 
       <div className="absolute top-[15%] left-[8%] w-[85%] h-[70%]">
         <div 
-          className="w-full h-full rounded-[2rem] border-2 border-black/10 bg-white overflow-hidden flex"
+          className="w-full h-full rounded-[2rem] border border-black/10 bg-white overflow-hidden flex"
         >
           <div className="w-[35%] h-full p-6 flex flex-col justify-center">
             <div className="space-y-2">
@@ -854,9 +854,9 @@ function VideoPage({ onExplore }: { onExplore: () => void }) {
                   key={`stack-${offset}`}
                   className="absolute overflow-hidden rounded-xl shadow-xl"
                   style={{
-                    width: '55%',
-                    aspectRatio: '3/4',
-                    left: '10%',
+                    width: '70%',
+                    aspectRatio: '16/9',
+                    left: '5%',
                   }}
                   animate={{
                     y: offset * spacing,
