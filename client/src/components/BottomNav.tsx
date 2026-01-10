@@ -9,8 +9,8 @@ interface BottomNavProps {
 
 const navItems = [
   { name: 'Fashion', path: '/fashion', pageIndex: 1 },
-  { name: 'Beauty', path: '/beauty', pageIndex: 2 },
-  { name: 'Life', path: '/life', pageIndex: 3 },
+  { name: 'Beauty', path: '/beauty', pageIndex: 3 },
+  { name: 'Life', path: '/life', pageIndex: 2 },
   { name: 'Culture', path: '/culture', pageIndex: 4 },
   { name: 'Video', path: '/video', pageIndex: 5 },
 ];

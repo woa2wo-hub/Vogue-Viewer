@@ -103,14 +103,7 @@ export function FlipBook() {
   }, []);
 
   const handleNavigate = (index: number) => {
-    const navMapping: Record<number, number> = {
-      1: 1,
-      2: 3,
-      3: 2,
-      4: 4,
-      5: 5,
-    };
-    goToPage(navMapping[index] || index);
+    goToPage(index);
   };
 
   const handleExplore = (path?: string) => {
