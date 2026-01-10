@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLocation } from 'wouter';
-import { BottomNav } from './BottomNav';
+import { TopNav } from './TopNav';
 
 const pages = [
   { key: 'hero', type: 'hero' as const },
@@ -178,7 +178,7 @@ export function FlipBook() {
         ))}
       </div>
 
-      <BottomNav
+      <TopNav
         currentPage={currentPage}
         onNavigate={handleNavigate}
         isFlipMode={true}

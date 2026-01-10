@@ -1,4 +1,5 @@
-import { motion } from 'framer-motion';
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { useLocation, Link } from 'wouter';
 import { ChevronRight } from 'lucide-react';
 import { Article } from '../data/dummyData';
@@ -20,6 +21,7 @@ const navItems = [
 
 export function SubpageLayout({ category, title, articles, headerColor = '#0a5c4a' }: SubpageLayoutProps) {
   const [location, setLocation] = useLocation();
+  const [isNavVisible, setIsNavVisible] = useState(false);
 
   const insightArticles = articles.filter(a => a.subcategory === 'insights' || a.subcategory === 'guide' || a.subcategory === 'art').slice(0, 3);
   const itemArticles = articles.filter(a => a.subcategory === 'items' || a.subcategory === 'wellness' || a.subcategory === 'entertainment').slice(0, 2);
@@ -28,43 +30,70 @@ export function SubpageLayout({ category, title, articles, headerColor = '#0a5c4
 
   return (
     <div className="min-h-screen bg-white" data-testid={`${category}-page`}>
-      <header 
-        className="sticky top-0 z-50"
-        style={{ backgroundColor: headerColor }}
+      <div
+        className="fixed top-0 left-0 right-0 h-16 z-50"
+        onMouseEnter={() => setIsNavVisible(true)}
+        onMouseLeave={() => setIsNavVisible(false)}
       >
-        <div className="flex items-center justify-between px-6 py-4">
-          <Link href="/">
-            <span className="font-display text-xl font-bold text-white tracking-[0.1em] cursor-pointer">
-              VOGUE
-            </span>
-          </Link>
-          
-          <nav className="hidden md:flex items-center gap-8">
-            {navItems.map((item) => (
-              <button
-                key={item.name}
-                onClick={() => setLocation(item.path)}
-                className={`text-xs tracking-[0.15em] uppercase transition-colors ${
-                  location === item.path
-                    ? 'text-white font-medium'
-                    : 'text-white/70 hover:text-white'
-                }`}
-              >
-                {item.name}
-              </button>
-            ))}
-          </nav>
+        <AnimatePresence>
+          {isNavVisible && (
+            <motion.nav
+              initial={{ y: -100, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: -100, opacity: 0 }}
+              transition={{ duration: 0.3, ease: [0.25, 0.46, 0.45, 0.94] }}
+              className="absolute inset-0 bg-black/90 backdrop-blur-md"
+            >
+              <div className="max-w-6xl mx-auto h-full px-6 flex items-center justify-between">
+                <Link href="/">
+                  <span className="font-display text-xl font-bold text-white tracking-[0.1em] cursor-pointer">
+                    VOGUE
+                  </span>
+                </Link>
+                
+                <ul className="flex items-center gap-8">
+                  {navItems.map((item) => (
+                    <li key={item.name}>
+                      <button
+                        onClick={() => setLocation(item.path)}
+                        className="relative px-2 py-2 group"
+                      >
+                        <span
+                          className={`text-xs tracking-[0.2em] uppercase font-medium transition-colors duration-300 ${
+                            location === item.path
+                              ? 'text-white'
+                              : 'text-white/50 group-hover:text-white'
+                          }`}
+                        >
+                          {item.name}
+                        </span>
+                        {location === item.path && (
+                          <motion.div
+                            layoutId="subpage-nav-indicator"
+                            className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1 h-1 bg-white rounded-full"
+                            transition={{ type: 'spring', stiffness: 500, damping: 30 }}
+                          />
+                        )}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
 
-          <button className="flex flex-col gap-1 p-2">
-            <span className="w-5 h-0.5 bg-white"></span>
-            <span className="w-5 h-0.5 bg-white"></span>
-          </button>
-        </div>
+                <button className="flex flex-col gap-1 p-2">
+                  <span className="w-5 h-0.5 bg-white"></span>
+                  <span className="w-5 h-0.5 bg-white"></span>
+                </button>
+              </div>
+            </motion.nav>
+          )}
+        </AnimatePresence>
+      </div>
 
+      <header style={{ backgroundColor: headerColor }}>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="py-8 text-center"
+          className="py-16 text-center"
         >
           <h1 className="font-display text-4xl md:text-5xl font-bold text-white tracking-[0.08em]">
             {title}
@@ -78,8 +107,6 @@ export function SubpageLayout({ category, title, articles, headerColor = '#0a5c4
         <StyleSection articles={styleArticles} />
         <PictorialSection articles={pictorialArticles.length > 0 ? pictorialArticles : articles.slice(0, 5)} />
       </main>
-
-      <MobileNav currentPath={location} onNavigate={setLocation} />
     </div>
   );
 }
@@ -278,28 +305,5 @@ function PictorialSection({ articles }: { articles: Article[] }) {
         ))}
       </div>
     </section>
-  );
-}
-
-function MobileNav({ currentPath, onNavigate }: { currentPath: string; onNavigate: (path: string) => void }) {
-  return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-t border-black/5 md:hidden">
-      <ul className="flex justify-around items-center h-16 px-4">
-        {navItems.map((item) => (
-          <li key={item.name}>
-            <button
-              onClick={() => onNavigate(item.path)}
-              className={`text-xs tracking-[0.15em] uppercase transition-colors ${
-                currentPath === item.path
-                  ? 'text-black font-medium'
-                  : 'text-black/50'
-              }`}
-            >
-              {item.name}
-            </button>
-          </li>
-        ))}
-      </ul>
-    </nav>
   );
 }
