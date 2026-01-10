@@ -258,12 +258,16 @@ function HeroPage() {
 function FashionPage({ onExplore }: { onExplore: () => void }) {
   return (
     <div className="relative w-full h-full cursor-pointer" onClick={onExplore}>
-      <div
-        className="absolute inset-0 bg-cover bg-center"
-        style={{
-          backgroundImage: `url(https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1920&h=1080&fit=crop)`,
-        }}
-      />
+      <video
+        className="absolute inset-0 w-full h-full object-cover"
+        autoPlay
+        muted
+        loop
+        playsInline
+      >
+        <source src="https://cdn.coverr.co/videos/coverr-woman-in-a-photoshoot-5169/1080p.mp4" type="video/mp4" />
+      </video>
+      <div className="absolute inset-0 bg-black/20" />
 
       <motion.div
         initial={{ opacity: 0 }}
