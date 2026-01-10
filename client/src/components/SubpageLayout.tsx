@@ -31,7 +31,7 @@ export function SubpageLayout({ category, title, articles, headerColor = '#0a5c4
   return (
     <div className="min-h-screen bg-white" data-testid={`${category}-page`}>
       <div
-        className="fixed top-0 left-0 right-0 h-24 z-50"
+        className="fixed top-0 left-0 right-0 h-12 z-[60]"
         onMouseEnter={() => setIsNavVisible(true)}
         onMouseLeave={() => setIsNavVisible(false)}
       >
@@ -42,7 +42,7 @@ export function SubpageLayout({ category, title, articles, headerColor = '#0a5c4
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: -100, opacity: 0 }}
               transition={{ duration: 0.3, ease: [0.25, 0.46, 0.45, 0.94] }}
-              className="absolute inset-0 bg-black/90 backdrop-blur-md"
+              className="fixed top-0 left-0 right-0 h-20 bg-black backdrop-blur-md"
             >
               <div className="max-w-6xl mx-auto h-full px-6 flex items-center justify-between">
                 <Link href="/">
