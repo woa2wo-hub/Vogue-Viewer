@@ -2,16 +2,14 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLocation } from 'wouter';
 import { BottomNav } from './BottomNav';
-import { pageContent } from '../data/dummyData';
-import { ChevronRight } from 'lucide-react';
 
 const pages = [
-  { key: 'hero', ...pageContent.hero, type: 'hero' as const },
-  { key: 'fashion', ...pageContent.fashion, type: 'category' as const, path: '/fashion' },
-  { key: 'beauty', ...pageContent.beauty, type: 'category' as const, path: '/beauty' },
-  { key: 'life', ...pageContent.life, type: 'category' as const, path: '/life' },
-  { key: 'culture', ...pageContent.culture, type: 'category' as const, path: '/culture' },
-  { key: 'video', ...pageContent.video, type: 'category' as const, path: '/video' },
+  { key: 'hero', type: 'hero' as const },
+  { key: 'fashion', type: 'fashion' as const, path: '/fashion' },
+  { key: 'categories', type: 'categories' as const },
+  { key: 'beauty', type: 'beauty' as const, path: '/beauty' },
+  { key: 'culture', type: 'culture' as const, path: '/culture' },
+  { key: 'video', type: 'video' as const, path: '/video' },
 ];
 
 export function FlipBook() {
@@ -106,7 +104,14 @@ export function FlipBook() {
   }, [isAnimating, nextPage, prevPage]);
 
   const handleNavigate = (index: number) => {
-    goToPage(index);
+    const navMapping: Record<number, number> = {
+      1: 1,
+      2: 3,
+      3: 2,
+      4: 4,
+      5: 5,
+    };
+    goToPage(navMapping[index] || index);
   };
 
   const handleExplore = (path?: string) => {
@@ -136,7 +141,7 @@ export function FlipBook() {
   return (
     <div
       ref={containerRef}
-      className="fixed inset-0 w-screen h-screen overflow-hidden bg-black"
+      className="fixed inset-0 w-screen h-screen overflow-hidden bg-white"
       data-testid="flip-book"
       style={{ perspective: '2500px' }}
     >
@@ -172,23 +177,14 @@ export function FlipBook() {
             onClick={() => goToPage(index)}
             className={`w-2 h-2 rounded-full transition-all duration-300 ${
               index === currentPage
-                ? 'bg-white scale-125'
-                : 'bg-white/30 hover:bg-white/50'
+                ? 'bg-black scale-125'
+                : 'bg-black/20 hover:bg-black/40'
             }`}
             data-testid={`page-indicator-${index}`}
             aria-label={`Go to page ${index + 1}`}
           />
         ))}
       </div>
-
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1 }}
-        className="fixed bottom-24 left-1/2 -translate-x-1/2 z-40 text-white/40 text-xs tracking-widest uppercase"
-      >
-        Scroll to explore
-      </motion.div>
 
       <BottomNav
         currentPage={currentPage}
@@ -206,112 +202,373 @@ interface PageContentProps {
 
 function PageContent({ page, onExplore }: PageContentProps) {
   if (page.type === 'hero') {
-    return (
-      <div className="relative w-full h-full bg-black flex items-center justify-center">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{
-            backgroundImage: `url(https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1920&h=1080&fit=crop)`,
-          }}
-        >
-          <div className="absolute inset-0 bg-black/50" />
-        </div>
-
-        <div className="relative z-10 text-center text-white">
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3, duration: 0.8 }}
-            className="font-display text-[12vw] md:text-[10vw] font-bold tracking-[0.3em] leading-none"
-            data-testid="hero-title"
-          >
-            VOGUE
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5, duration: 0.8 }}
-            className="mt-6 text-lg md:text-xl tracking-[0.2em] uppercase font-light"
-          >
-            {page.subtitle}
-          </motion.p>
-
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.7, duration: 0.8 }}
-            className="mt-4 text-sm text-white/60 font-serif italic max-w-md mx-auto"
-          >
-            {page.description}
-          </motion.p>
-        </div>
-
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-black/30 to-transparent" />
-          <div className="absolute bottom-0 left-0 right-0 h-48 bg-gradient-to-t from-black/60 to-transparent" />
-        </div>
-      </div>
-    );
+    return <HeroPage />;
   }
 
-  if (page.type !== 'category') return null;
+  if (page.type === 'fashion') {
+    return <FashionPage onExplore={() => onExplore('/fashion')} />;
+  }
 
+  if (page.type === 'categories') {
+    return <CategoriesPage onExplore={onExplore} />;
+  }
+
+  if (page.type === 'beauty') {
+    return <BeautyPage onExplore={() => onExplore('/beauty')} />;
+  }
+
+  if (page.type === 'culture') {
+    return <CulturePage onExplore={() => onExplore('/culture')} />;
+  }
+
+  if (page.type === 'video') {
+    return <VideoPage onExplore={() => onExplore('/video')} />;
+  }
+
+  return null;
+}
+
+function HeroPage() {
   return (
-    <div className="relative w-full h-full">
-      <div
-        className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: `url(${page.image})` }}
-      >
-        <div className="absolute inset-0 bg-black/40" />
+    <div className="relative w-full h-full flex">
+      <div className="w-1/2 h-full relative overflow-hidden">
+        <img
+          src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1200&h=1600&fit=crop"
+          alt="Fashion editorial"
+          className="w-full h-full object-cover"
+        />
       </div>
 
-      <div className="relative z-10 h-full flex flex-col justify-end p-8 md:p-16 pb-32">
-        <motion.div
-          initial={{ opacity: 0, x: -30 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 0.3, duration: 0.6 }}
-        >
-          <span className="text-white/60 text-xs tracking-[0.3em] uppercase font-medium">
-            Explore
-          </span>
-        </motion.div>
+      <div className="w-1/2 h-full bg-white flex flex-col justify-between p-12 pb-24">
+        <div></div>
+        
+        <div className="flex flex-col items-end">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3 }}
+            className="w-32 h-32 mb-8 overflow-hidden"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=300&h=300&fit=crop"
+              alt="Thumbnail"
+              className="w-full h-full object-cover"
+            />
+          </motion.div>
+        </div>
 
+        <motion.h1
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.5, duration: 0.8 }}
+          className="font-display text-[8vw] font-bold tracking-[0.05em] leading-none text-black"
+          data-testid="hero-title"
+        >
+          VOGUE
+        </motion.h1>
+      </div>
+    </div>
+  );
+}
+
+function FashionPage({ onExplore }: { onExplore: () => void }) {
+  return (
+    <div className="relative w-full h-full cursor-pointer" onClick={onExplore}>
+      <div
+        className="absolute inset-0 bg-cover bg-center"
+        style={{
+          backgroundImage: `url(https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1920&h=1080&fit=crop)`,
+        }}
+      />
+
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.2 }}
+        className="absolute top-8 left-8"
+      >
+        <span className="font-display text-2xl font-bold text-white tracking-[0.1em]">
+          VOGUE
+        </span>
+      </motion.div>
+
+      <div className="absolute inset-0 flex flex-col items-center justify-end pb-32">
+        <motion.span
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3 }}
+          className="text-white/80 text-sm tracking-[0.3em] uppercase mb-4"
+        >
+          Fashion
+        </motion.span>
+        
         <motion.h2
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4, duration: 0.8 }}
-          className="font-display text-[15vw] md:text-[12vw] text-white font-bold tracking-[0.2em] leading-none mt-2"
-          data-testid={`page-title-${page.key}`}
+          className="font-serif text-white text-center text-2xl md:text-3xl leading-relaxed max-w-2xl px-8"
         >
-          {page.title}
+          사고 싶은 옷이 없는 요즘,
+          <br />
+          허전한 마음을 달래주는 겨울 액세서리 5
         </motion.h2>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6, duration: 0.6 }}
-          className="text-white/80 text-lg md:text-2xl font-serif italic mt-4"
-        >
-          {page.tagline}
-        </motion.p>
-
-        <motion.button
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.8, duration: 0.6 }}
-          onClick={() => onExplore(page.path)}
-          className="mt-8 inline-flex items-center gap-2 text-white text-sm tracking-[0.2em] uppercase font-medium group w-fit"
-          data-testid={`explore-${page.key}`}
-        >
-          <span className="border-b border-white/30 pb-1 group-hover:border-white transition-colors">
-            Enter {page.title}
-          </span>
-          <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-        </motion.button>
       </div>
+    </div>
+  );
+}
 
-      <div className="absolute top-0 right-0 w-1/3 h-full pointer-events-none page-shadow" />
+function CategoriesPage({ onExplore }: { onExplore: (path: string) => void }) {
+  return (
+    <div className="relative w-full h-full bg-white pb-24">
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.2 }}
+        className="absolute top-8 left-8"
+      >
+        <span className="font-display text-2xl font-bold text-black tracking-[0.1em]">
+          VOGUE
+        </span>
+      </motion.div>
+
+      <div className="h-full flex flex-col justify-center px-12 md:px-24">
+        <div className="grid grid-cols-2 gap-8 md:gap-12">
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.3 }}
+            className="flex items-center gap-6 cursor-pointer group"
+            onClick={() => onExplore('/fashion')}
+          >
+            <h2 className="font-display text-5xl md:text-7xl font-bold tracking-tight group-hover:text-black/70 transition-colors">
+              FASHION
+            </h2>
+            <div className="w-40 h-16 rounded-full overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=400&h=160&fit=crop"
+                alt="Fashion"
+                className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
+              />
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.4 }}
+            className="flex items-center justify-end gap-6 cursor-pointer group"
+            onClick={() => onExplore('/beauty')}
+          >
+            <div className="w-40 h-16 rounded-full overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=400&h=160&fit=crop"
+                alt="Beauty"
+                className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
+              />
+            </div>
+            <h2 className="font-display text-5xl md:text-7xl font-bold tracking-tight group-hover:text-black/70 transition-colors">
+              BEAUTY
+            </h2>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.5 }}
+            className="flex items-center gap-6 cursor-pointer group"
+            onClick={() => onExplore('/life')}
+          >
+            <div className="flex gap-1 w-48">
+              {[1, 2, 3, 4].map((i) => (
+                <div key={i} className="w-12 h-16 overflow-hidden">
+                  <img
+                    src={`https://images.unsplash.com/photo-151588665761${i}-9f3515b0c78f?w=100&h=140&fit=crop`}
+                    alt=""
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              ))}
+            </div>
+            <h2 className="font-display text-5xl md:text-7xl font-bold tracking-tight group-hover:text-black/70 transition-colors">
+              LIVING
+            </h2>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.6 }}
+            className="flex items-center justify-end gap-6 cursor-pointer group col-start-2"
+            onClick={() => onExplore('/life')}
+          >
+            <div className="w-48 h-20 rounded-full overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=400&h=160&fit=crop"
+                alt="Living"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function BeautyPage({ onExplore }: { onExplore: () => void }) {
+  return (
+    <div className="relative w-full h-full cursor-pointer" onClick={onExplore}>
+      <div
+        className="absolute inset-0 bg-cover bg-center"
+        style={{
+          backgroundImage: `url(https://images.unsplash.com/photo-1596704017254-9b121068fb31?w=1920&h=1080&fit=crop)`,
+          backgroundColor: '#0a5c4a',
+        }}
+      />
+
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.2 }}
+        className="absolute top-8 left-8"
+      >
+        <span className="font-display text-2xl font-bold text-white tracking-[0.1em]">
+          VOGUE
+        </span>
+      </motion.div>
+    </div>
+  );
+}
+
+function CulturePage({ onExplore }: { onExplore: () => void }) {
+  const images = [
+    'https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=400&h=500&fit=crop',
+    'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&h=500&fit=crop',
+    'https://images.unsplash.com/photo-1611923134239-b9be5816e23c?w=400&h=500&fit=crop',
+  ];
+
+  return (
+    <div className="relative w-full h-full bg-white cursor-pointer pb-24" onClick={onExplore}>
+      <div className="h-full flex flex-col p-8 md:p-12">
+        <motion.div
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2 }}
+          className="flex items-start gap-8 mb-8"
+        >
+          <h1 className="font-display text-6xl md:text-8xl font-bold tracking-tight">
+            CULTURE
+          </h1>
+          <div className="text-xs text-black/40 leading-relaxed mt-4 font-mono">
+            FASHIOFASHI
+            <br />
+            ONFASHIONFASHIO
+            <br />
+            NFASHI
+          </div>
+        </motion.div>
+
+        <div className="flex-1 flex items-center justify-center">
+          <div className="grid grid-cols-3 gap-4 md:gap-6 w-full max-w-5xl">
+            {images.map((img, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3 + i * 0.1 }}
+                className="relative aspect-[4/5] overflow-hidden group"
+              >
+                <img
+                  src={img}
+                  alt={`Culture ${i + 1}`}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute top-4 left-4">
+                  <span className="font-display text-lg font-bold text-white drop-shadow-lg">
+                    VOGUE
+                  </span>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function VideoPage({ onExplore }: { onExplore: () => void }) {
+  const videoList = [
+    'Troya',
+    'Versace Fragrance',
+    'Hermès Ski',
+    'Dior Rouge',
+    'Vogue The Independents',
+    'Louis Vuitton Cruise',
+    'Jacquemus',
+  ];
+
+  return (
+    <div className="relative w-full h-full bg-white cursor-pointer pb-24" onClick={onExplore}>
+      <div className="h-full flex">
+        <div className="w-1/2 p-8 md:p-12 flex flex-col">
+          <motion.h1
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+            className="font-display text-6xl md:text-8xl font-bold tracking-tight mb-12"
+          >
+            VIDEO
+          </motion.h1>
+
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.4 }}
+            className="flex-1 flex items-center"
+          >
+            <div className="border border-black/10 rounded-3xl p-6 w-full max-w-md">
+              <ul className="space-y-3">
+                {videoList.map((item, i) => (
+                  <motion.li
+                    key={item}
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.5 + i * 0.05 }}
+                    className={`text-lg font-serif ${i === 0 ? 'font-bold' : 'text-black/50'} hover:text-black cursor-pointer transition-colors`}
+                  >
+                    {item}
+                  </motion.li>
+                ))}
+              </ul>
+            </div>
+          </motion.div>
+        </div>
+
+        <div className="w-1/2 relative flex items-center justify-center p-8">
+          <div className="relative w-full max-w-sm">
+            {[0, 1, 2, 3].map((i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 30 + i * 20 }}
+                animate={{ opacity: 1, y: i * 60 }}
+                transition={{ delay: 0.3 + i * 0.1 }}
+                className="absolute w-full aspect-video rounded-2xl overflow-hidden border-4 border-black/5 shadow-xl"
+                style={{
+                  zIndex: 4 - i,
+                  right: i * 20,
+                }}
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&h=340&fit=crop"
+                  alt={`Video ${i + 1}`}
+                  className="w-full h-full object-cover"
+                />
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
