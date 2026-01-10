@@ -1,0 +1,67 @@
+<div class="portfolio-card-wrap" data-oned-portfolio-inited="1">
+
+                        <article class="portfolio-card" style="--bg-color: #af272f; --text-color: #ffffff; opacity: 1; translate: none; rotate: none; scale: none; transform: translate3d(0px, 0px, 0px) scale(0.9659, 0.9659);">
+                <a href="https://onedirection.co.kr/portfolio/the-macallan-360/">
+                    <svg class="new" viewBox="0 0 126 122" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path class="bubble-bg" d="M26.832 0.0130401L90.4371 0.0130401C107.584 -0.455383 126 11.7106 126 34.1689V86.6192C126 104.081 113.3 116.299 90.4371 116.299H27.486C17.6503 116.156 6.33657 120.515 3.24983 121.66C-0.281607 122.961 -0.294687 120.189 0.280807 119.057C1.58875 116.455 8.87397 109.949 9.18788 90.2234L9.18788 16.8372C9.18788 7.67696 13.491 0.0130401 26.832 0.0130401Z" fill="black"></path>
+                        <path d="M44.6636 52.2383H50.8159V67.9883H43.9019L35.4409 58.3672V67.9883H29.3003V52.2383H37.7495L44.6636 60.582V52.2383ZM53.9219 52.2617H72.3555V56.293H60.0625V58.3086H72.3555V61.9531H60.0625V63.9688H72.3555V68.0117H53.9219V52.2617ZM100.786 52.2617H107.7L100.786 68.0117H93.4848L90.0278 60.1367L86.5708 68.0117H79.27L72.3559 52.2617H79.27L82.9145 62.2344L86.5708 52.2617H93.4848L97.1294 62.2344L100.786 52.2617Z" class="bubble-text" fill="#00D8A3"></path>
+                        </svg>                    <div class="portfolio-card-title-wrap">
+                        <div class="portfolio-card-date">
+                            2025.11                        </div>
+
+                        <h1 class="portfolio-card-title">THE MACALLAN 360</h1>
+                    </div>
+                                        <img src="https://onedirection.co.kr/wp-content/uploads/2025/11/7.jpg" data-color-source="" crossorigin="anonymous" alt="THE MACALLAN 360">
+                    
+                                        <div class="portfolio-card-tax-wrap">
+                        <div class="portfolio-card-tax">
+                            POP-UP                        </div>
+                    </div>
+                    
+                </a>
+            </article>
+
+                        <article class="portfolio-card" style="--bg-color: #1c8078; --text-color: #ffffff; opacity: 1; translate: none; rotate: none; scale: none; transform: translate3d(0px, 0px, 0px) scale(0.7839, 0.7839);">
+                <a href="https://onedirection.co.kr/portfolio/hana-x-g-dragon-inside-the-giants-dream/">
+                    <svg class="new" viewBox="0 0 126 122" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path class="bubble-bg" d="M26.832 0.0130401L90.4371 0.0130401C107.584 -0.455383 126 11.7106 126 34.1689V86.6192C126 104.081 113.3 116.299 90.4371 116.299H27.486C17.6503 116.156 6.33657 120.515 3.24983 121.66C-0.281607 122.961 -0.294687 120.189 0.280807 119.057C1.58875 116.455 8.87397 109.949 9.18788 90.2234L9.18788 16.8372C9.18788 7.67696 13.491 0.0130401 26.832 0.0130401Z" fill="black"></path>
+                        <path d="M44.6636 52.2383H50.8159V67.9883H43.9019L35.4409 58.3672V67.9883H29.3003V52.2383H37.7495L44.6636 60.582V52.2383ZM53.9219 52.2617H72.3555V56.293H60.0625V58.3086H72.3555V61.9531H60.0625V63.9688H72.3555V68.0117H53.9219V52.2617ZM100.786 52.2617H107.7L100.786 68.0117H93.4848L90.0278 60.1367L86.5708 68.0117H79.27L72.3559 52.2617H79.27L82.9145 62.2344L86.5708 52.2617H93.4848L97.1294 62.2344L100.786 52.2617Z" class="bubble-text" fill="#00D8A3"></path>
+                        </svg>                    <div class="portfolio-card-title-wrap">
+                        <div class="portfolio-card-date">
+                            2025.11                        </div>
+
+                        <h1 class="portfolio-card-title">HANA X<br>G-DRAGON<br>INSIDE THE GIANT''S DREAM</h1>
+                    </div>
+                                        <img src="https://onedirection.co.kr/wp-content/uploads/2025/12/표지_1.jpg" data-color-source="" crossorigin="anonymous" alt="HANA X G-DRAGON INSIDE THE GIANT”S DREAM">
+                    
+                                        <div class="portfolio-card-tax-wrap">
+                        <div class="portfolio-card-tax">
+                            POP-UP                        </div>
+                    </div>
+                    
+                </a>
+            </article>
+
+                        <article class="portfolio-card" style="--bg-color: #174398; --text-color: #ffffff; opacity: 1; translate: none; rotate: none; scale: none; transform: scale(0.5, 0.5);">
+                <a href="https://onedirection.co.kr/portfolio/%eb%ac%b4%eb%9d%bc%ec%b9%b4%eb%af%b8-%eb%8b%a4%ec%b9%b4%ec%8b%9c-x-casetify-murakami-world/">
+                    <svg class="new" viewBox="0 0 126 122" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path class="bubble-bg" d="M26.832 0.0130401L90.4371 0.0130401C107.584 -0.455383 126 11.7106 126 34.1689V86.6192C126 104.081 113.3 116.299 90.4371 116.299H27.486C17.6503 116.156 6.33657 120.515 3.24983 121.66C-0.281607 122.961 -0.294687 120.189 0.280807 119.057C1.58875 116.455 8.87397 109.949 9.18788 90.2234L9.18788 16.8372C9.18788 7.67696 13.491 0.0130401 26.832 0.0130401Z" fill="black"></path>
+                        <path d="M44.6636 52.2383H50.8159V67.9883H43.9019L35.4409 58.3672V67.9883H29.3003V52.2383H37.7495L44.6636 60.582V52.2383ZM53.9219 52.2617H72.3555V56.293H60.0625V58.3086H72.3555V61.9531H60.0625V63.9688H72.3555V68.0117H53.9219V52.2617ZM100.786 52.2617H107.7L100.786 68.0117H93.4848L90.0278 60.1367L86.5708 68.0117H79.27L72.3559 52.2617H79.27L82.9145 62.2344L86.5708 52.2617H93.4848L97.1294 62.2344L100.786 52.2617Z" class="bubble-text" fill="#00D8A3"></path>
+                        </svg>                    <div class="portfolio-card-title-wrap">
+                        <div class="portfolio-card-date">
+                            2025.09                        </div>
+
+                        <h1 class="portfolio-card-title">MURAKAMI TAKASHI X CASETiFY 'MURAKAMI WORLD'</h1>
+                    </div>
+                                        <img src="https://onedirection.co.kr/wp-content/uploads/2025/10/02.jpg" data-color-source="" crossorigin="anonymous" alt="무라카미 다카시 X CASETiFY ‘MURAKAMI WORLD’">
+                    
+                                        <div class="portfolio-card-tax-wrap">
+                        <div class="portfolio-card-tax">
+                            POP-UP                        </div>
+                    </div>
+                    
+                </a>
+            </article>
+
+            
+        </div>

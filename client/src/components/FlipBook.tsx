@@ -511,58 +511,132 @@ function BeautyPage({ onExplore }: { onExplore: () => void }) {
 }
 
 function CulturePage({ onExplore }: { onExplore: () => void }) {
-  const images = [
-    'https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=400&h=500&fit=crop',
-    'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&h=500&fit=crop',
-    'https://images.unsplash.com/photo-1611923134239-b9be5816e23c?w=400&h=500&fit=crop',
+  const [activeIndex, setActiveIndex] = useState(0);
+  
+  const cards = [
+    {
+      title: 'THE MACALLAN 360',
+      date: '2025.11',
+      category: 'POP-UP',
+      image: 'https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=600&h=800&fit=crop',
+      bgColor: '#af272f',
+    },
+    {
+      title: 'HANA X G-DRAGON',
+      date: '2025.11',
+      category: 'CULTURE',
+      image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&h=800&fit=crop',
+      bgColor: '#1c8078',
+    },
+    {
+      title: 'MURAKAMI WORLD',
+      date: '2025.09',
+      category: 'ART',
+      image: 'https://images.unsplash.com/photo-1611923134239-b9be5816e23c?w=600&h=800&fit=crop',
+      bgColor: '#174398',
+    },
   ];
 
-  return (
-    <div className="relative w-full h-full bg-white cursor-pointer pb-24" onClick={onExplore}>
-      <div className="h-full flex flex-col p-8 md:p-12">
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          className="flex items-start gap-8 mb-8"
-        >
-          <h1 className="font-display text-6xl md:text-8xl font-bold tracking-tight">
-            CULTURE
-          </h1>
-          <div className="text-xs text-black/40 leading-relaxed mt-4 font-mono">
-            FASHIOFASHI
-            <br />
-            ONFASHIONFASHIO
-            <br />
-            NFASHI
-          </div>
-        </motion.div>
+  const handleCardClick = (e: React.MouseEvent, index: number) => {
+    e.stopPropagation();
+    if (index !== 0) {
+      const newCards = [...cards];
+      const clicked = newCards.splice(index, 1)[0];
+      newCards.unshift(clicked);
+      setActiveIndex((prev) => (prev + 1) % cards.length);
+    }
+  };
 
-        <div className="flex-1 flex items-center justify-center">
-          <div className="grid grid-cols-3 gap-4 md:gap-6 w-full max-w-5xl">
-            {images.map((img, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.3 + i * 0.1 }}
-                className="relative aspect-[4/5] overflow-hidden group"
+  const getCardStyle = (index: number) => {
+    const scales = [1, 0.92, 0.84];
+    const yOffsets = [0, -30, -60];
+    return {
+      scale: scales[index] || 0.76,
+      y: yOffsets[index] || -90,
+      zIndex: cards.length - index,
+    };
+  };
+
+  return (
+    <div className="relative w-full h-full bg-[#f5f5f5] cursor-pointer" onClick={onExplore}>
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.2 }}
+        className="absolute top-8 left-8"
+      >
+        <span className="font-display text-2xl font-bold text-black tracking-[0.1em]">
+          VOGUE
+        </span>
+      </motion.div>
+
+      <div className="h-full flex items-center justify-center pt-16">
+        <div className="relative w-[340px] h-[480px] md:w-[400px] md:h-[560px]">
+          {cards.map((card, i) => {
+            const reorderedIndex = (i + activeIndex) % cards.length;
+            const style = getCardStyle(reorderedIndex);
+            
+            return (
+              <motion.article
+                key={card.title}
+                className="absolute inset-0 rounded-2xl overflow-hidden shadow-2xl cursor-pointer"
+                style={{
+                  backgroundColor: card.bgColor,
+                  zIndex: style.zIndex,
+                }}
+                initial={false}
+                animate={{
+                  scale: style.scale,
+                  y: style.y,
+                  opacity: 1,
+                }}
+                transition={{
+                  type: 'spring',
+                  stiffness: 300,
+                  damping: 30,
+                }}
+                onClick={(e) => handleCardClick(e, reorderedIndex)}
+                whileHover={reorderedIndex === 0 ? { scale: 1.02 } : {}}
+                data-cursor-hover
               >
                 <img
-                  src={img}
-                  alt={`Culture ${i + 1}`}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  src={card.image}
+                  alt={card.title}
+                  className="absolute inset-0 w-full h-full object-cover"
                 />
+                
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                
                 <div className="absolute top-4 left-4">
-                  <span className="font-display text-lg font-bold text-white drop-shadow-lg">
-                    VOGUE
-                  </span>
+                  <svg className="w-16 h-16" viewBox="0 0 126 122" fill="none">
+                    <path d="M26.832 0.0130401L90.4371 0.0130401C107.584 -0.455383 126 11.7106 126 34.1689V86.6192C126 104.081 113.3 116.299 90.4371 116.299H27.486C17.6503 116.156 6.33657 120.515 3.24983 121.66C-0.281607 122.961 -0.294687 120.189 0.280807 119.057C1.58875 116.455 8.87397 109.949 9.18788 90.2234L9.18788 16.8372C9.18788 7.67696 13.491 0.0130401 26.832 0.0130401Z" fill="black"/>
+                    <text x="63" y="65" textAnchor="middle" fill="#00D8A3" fontSize="16" fontWeight="bold">NEW</text>
+                  </svg>
                 </div>
-              </motion.div>
-            ))}
-          </div>
+                
+                <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
+                  <div className="text-sm opacity-70 mb-2">{card.date}</div>
+                  <h2 className="font-display text-2xl md:text-3xl font-bold leading-tight mb-3">
+                    {card.title}
+                  </h2>
+                  <div className="inline-block px-3 py-1 bg-white/20 backdrop-blur-sm rounded-full text-xs">
+                    {card.category}
+                  </div>
+                </div>
+              </motion.article>
+            );
+          })}
         </div>
       </div>
+      
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.5 }}
+        className="absolute bottom-24 left-1/2 -translate-x-1/2 text-center"
+      >
+        <p className="text-sm text-black/40">Click cards to browse</p>
+      </motion.div>
     </div>
   );
 }
