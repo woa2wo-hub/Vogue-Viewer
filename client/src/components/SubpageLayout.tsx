@@ -79,9 +79,8 @@ export function SubpageLayout({ category, title, articles, headerColor = '#0a5c4
                   ))}
                 </ul>
 
-                <button className="flex flex-col gap-1 p-2">
-                  <span className="w-5 h-0.5 bg-white"></span>
-                  <span className="w-5 h-0.5 bg-white"></span>
+                <button className="px-5 py-2 bg-white text-black text-xs font-bold tracking-[0.15em] uppercase hover:bg-yellow-400 transition-colors duration-300">
+                  Subscribe
                 </button>
               </div>
             </motion.nav>
