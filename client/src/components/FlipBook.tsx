@@ -38,6 +38,9 @@ export function FlipBook() {
 
   useEffect(() => {
     const handleWheel = (e: WheelEvent) => {
+      if (pages[currentPageRef.current].type === 'culture') {
+        return;
+      }
       e.preventDefault();
       if (isAnimatingRef.current) return;
 
@@ -154,6 +157,8 @@ export function FlipBook() {
           <PageContent
             page={pages[currentPage]}
             onExplore={handleExplore}
+            onGoToNextPage={() => goToPage(currentPage + 1)}
+            onGoToPrevPage={() => goToPage(currentPage - 1)}
           />
         </motion.div>
       </AnimatePresence>
@@ -182,9 +187,11 @@ export function FlipBook() {
 interface PageContentProps {
   page: typeof pages[0];
   onExplore: (path?: string) => void;
+  onGoToNextPage?: () => void;
+  onGoToPrevPage?: () => void;
 }
 
-function PageContent({ page, onExplore }: PageContentProps) {
+function PageContent({ page, onExplore, onGoToNextPage, onGoToPrevPage }: PageContentProps) {
   if (page.type === 'hero') {
     return <HeroPage />;
   }
@@ -202,7 +209,11 @@ function PageContent({ page, onExplore }: PageContentProps) {
   }
 
   if (page.type === 'culture') {
-    return <CulturePage onExplore={() => onExplore('/culture')} />;
+    return <CulturePage 
+      onExplore={() => onExplore('/culture')} 
+      onScrollComplete={onGoToNextPage}
+      onScrollBack={onGoToPrevPage}
+    />;
   }
 
   if (page.type === 'video') {
@@ -510,8 +521,10 @@ function BeautyPage({ onExplore }: { onExplore: () => void }) {
   );
 }
 
-function CulturePage({ onExplore }: { onExplore: () => void }) {
-  const [activeIndex, setActiveIndex] = useState(0);
+function CulturePage({ onExplore, onScrollComplete, onScrollBack }: { onExplore: () => void; onScrollComplete?: () => void; onScrollBack?: () => void }) {
+  const [expandedCount, setExpandedCount] = useState(0);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const isScrollingRef = useRef(false);
   
   const cards = [
     {
@@ -537,44 +550,76 @@ function CulturePage({ onExplore }: { onExplore: () => void }) {
     },
   ];
 
-  const handleCardClick = (e: React.MouseEvent, index: number) => {
-    e.stopPropagation();
-    if (index !== 0) {
-      const newCards = [...cards];
-      const clicked = newCards.splice(index, 1)[0];
-      newCards.unshift(clicked);
-      setActiveIndex((prev) => (prev + 1) % cards.length);
-    }
-  };
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    const handleWheel = (e: WheelEvent) => {
+      if (isScrollingRef.current) return;
+      
+      if (e.deltaY > 0) {
+        if (expandedCount < cards.length) {
+          e.preventDefault();
+          e.stopPropagation();
+          isScrollingRef.current = true;
+          setExpandedCount(prev => prev + 1);
+          setTimeout(() => {
+            isScrollingRef.current = false;
+          }, 600);
+        } else if (onScrollComplete) {
+          onScrollComplete();
+        }
+      } else if (e.deltaY < 0) {
+        if (expandedCount > 0) {
+          e.preventDefault();
+          e.stopPropagation();
+          isScrollingRef.current = true;
+          setExpandedCount(prev => prev - 1);
+          setTimeout(() => {
+            isScrollingRef.current = false;
+          }, 600);
+        } else if (onScrollBack) {
+          onScrollBack();
+        }
+      }
+    };
+
+    container.addEventListener('wheel', handleWheel, { passive: false });
+    return () => container.removeEventListener('wheel', handleWheel);
+  }, [expandedCount, cards.length, onScrollComplete, onScrollBack]);
 
   const getCardStyle = (index: number) => {
-    const scales = [1, 0.92, 0.84];
-    const yOffsets = [0, -30, -60];
+    const isExpanded = index < expandedCount;
+    const baseScale = 0.5;
+    const expandedScale = 1;
+    const stackOffset = (cards.length - 1 - index) * 40;
+    
     return {
-      scale: scales[index] || 0.76,
-      y: yOffsets[index] || -90,
-      zIndex: cards.length - index,
+      scale: isExpanded ? expandedScale : baseScale + (index * 0.15),
+      y: isExpanded ? 0 : stackOffset,
+      zIndex: isExpanded ? cards.length + index : cards.length - index,
+      opacity: 1,
     };
   };
 
   return (
-    <div className="relative w-full h-full bg-[#f5f5f5] cursor-pointer" onClick={onExplore}>
+    <div ref={containerRef} className="relative w-full h-full bg-[#f5f5f5] overflow-hidden">
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.2 }}
-        className="absolute top-8 left-8"
+        className="absolute top-8 left-8 z-50"
       >
         <span className="font-display text-2xl font-bold text-black tracking-[0.1em]">
           VOGUE
         </span>
       </motion.div>
 
-      <div className="h-full flex items-center justify-center pt-16">
-        <div className="relative w-[340px] h-[480px] md:w-[400px] md:h-[560px]">
+      <div className="h-full flex items-center justify-center">
+        <div className="relative w-[320px] h-[450px] md:w-[380px] md:h-[520px]">
           {cards.map((card, i) => {
-            const reorderedIndex = (i + activeIndex) % cards.length;
-            const style = getCardStyle(reorderedIndex);
+            const style = getCardStyle(i);
+            const isExpanded = i < expandedCount;
             
             return (
               <motion.article
@@ -583,20 +628,19 @@ function CulturePage({ onExplore }: { onExplore: () => void }) {
                 style={{
                   backgroundColor: card.bgColor,
                   zIndex: style.zIndex,
+                  originY: 1,
                 }}
-                initial={false}
                 animate={{
                   scale: style.scale,
                   y: style.y,
-                  opacity: 1,
+                  opacity: style.opacity,
                 }}
                 transition={{
                   type: 'spring',
-                  stiffness: 300,
-                  damping: 30,
+                  stiffness: 200,
+                  damping: 25,
                 }}
-                onClick={(e) => handleCardClick(e, reorderedIndex)}
-                whileHover={reorderedIndex === 0 ? { scale: 1.02 } : {}}
+                onClick={onExplore}
                 data-cursor-hover
               >
                 <img
@@ -607,22 +651,28 @@ function CulturePage({ onExplore }: { onExplore: () => void }) {
                 
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                 
-                <div className="absolute top-4 left-4">
-                  <svg className="w-16 h-16" viewBox="0 0 126 122" fill="none">
+                <motion.div 
+                  className="absolute top-4 left-4"
+                  animate={{ opacity: isExpanded ? 1 : 0.5 }}
+                >
+                  <svg className="w-14 h-14" viewBox="0 0 126 122" fill="none">
                     <path d="M26.832 0.0130401L90.4371 0.0130401C107.584 -0.455383 126 11.7106 126 34.1689V86.6192C126 104.081 113.3 116.299 90.4371 116.299H27.486C17.6503 116.156 6.33657 120.515 3.24983 121.66C-0.281607 122.961 -0.294687 120.189 0.280807 119.057C1.58875 116.455 8.87397 109.949 9.18788 90.2234L9.18788 16.8372C9.18788 7.67696 13.491 0.0130401 26.832 0.0130401Z" fill="black"/>
                     <text x="63" y="65" textAnchor="middle" fill="#00D8A3" fontSize="16" fontWeight="bold">NEW</text>
                   </svg>
-                </div>
+                </motion.div>
                 
-                <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
+                <motion.div 
+                  className="absolute bottom-0 left-0 right-0 p-6 text-white"
+                  animate={{ opacity: isExpanded ? 1 : 0.7 }}
+                >
                   <div className="text-sm opacity-70 mb-2">{card.date}</div>
-                  <h2 className="font-display text-2xl md:text-3xl font-bold leading-tight mb-3">
+                  <h2 className="font-display text-xl md:text-2xl font-bold leading-tight mb-3">
                     {card.title}
                   </h2>
                   <div className="inline-block px-3 py-1 bg-white/20 backdrop-blur-sm rounded-full text-xs">
                     {card.category}
                   </div>
-                </div>
+                </motion.div>
               </motion.article>
             );
           })}
@@ -633,9 +683,19 @@ function CulturePage({ onExplore }: { onExplore: () => void }) {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.5 }}
-        className="absolute bottom-24 left-1/2 -translate-x-1/2 text-center"
+        className="absolute bottom-28 left-1/2 -translate-x-1/2 text-center"
       >
-        <p className="text-sm text-black/40">Click cards to browse</p>
+        <p className="text-sm text-black/40">
+          {expandedCount < cards.length ? 'Scroll to expand cards' : 'Scroll to continue'}
+        </p>
+        <div className="flex gap-2 justify-center mt-3">
+          {cards.map((_, i) => (
+            <div 
+              key={i}
+              className={`w-2 h-2 rounded-full transition-colors ${i < expandedCount ? 'bg-black' : 'bg-black/20'}`}
+            />
+          ))}
+        </div>
       </motion.div>
     </div>
   );
