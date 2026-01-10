@@ -845,22 +845,23 @@ function VideoPage({ onExplore }: { onExplore: () => void }) {
             </div>
           </div>
           
-          <div className="w-[65%] h-full relative overflow-visible">
-            {[0, 1, 2, 3].map((offset) => {
-              const idx = (currentIndex + offset) % videos.length;
-              const spacing = 90;
+          <div className="w-[65%] h-full relative overflow-visible flex items-center justify-center">
+            {[-1, 0, 1, 2].map((offset) => {
+              const idx = (currentIndex + offset + videos.length) % videos.length;
+              const spacing = 80;
               return (
                 <motion.div
                   key={`stack-${offset}`}
                   className="absolute overflow-hidden rounded-xl shadow-xl"
                   style={{
-                    width: '70%',
+                    width: '75%',
                     aspectRatio: '16/9',
-                    left: '5%',
                   }}
                   animate={{
                     y: offset * spacing,
-                    zIndex: 10 - offset,
+                    zIndex: offset === 0 ? 10 : 10 - Math.abs(offset),
+                    scale: offset === 0 ? 1 : 0.95,
+                    opacity: offset === 0 ? 1 : 0.6,
                   }}
                   transition={{ duration: 0.4, ease: 'easeOut' }}
                 >
