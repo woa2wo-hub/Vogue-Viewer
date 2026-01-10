@@ -766,77 +766,133 @@ function CulturePage({ onExplore, onScrollComplete, onScrollBack }: { onExplore:
 }
 
 function VideoPage({ onExplore }: { onExplore: () => void }) {
-  const videoList = [
-    'Troya',
-    'Versace Fragrance',
-    'Hermès Ski',
-    'Dior Rouge',
-    'Vogue The Independents',
-    'Louis Vuitton Cruise',
-    'Jacquemus',
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const isScrollingRef = useRef(false);
+  
+  const videos = [
+    { title: 'TROYA', subtitle: 'Fashion Film 2025', image: 'https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=800&h=450&fit=crop' },
+    { title: 'VERSACE', subtitle: 'Fragrance Campaign', image: 'https://images.unsplash.com/photo-1558171813-4c088753af8f?w=800&h=450&fit=crop' },
+    { title: 'HERMÈS SKI', subtitle: 'Winter Collection', image: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800&h=450&fit=crop' },
+    { title: 'DIOR ROUGE', subtitle: 'Beauty Editorial', image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=800&h=450&fit=crop' },
+    { title: 'VOGUE', subtitle: 'The Independents', image: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?w=800&h=450&fit=crop' },
+    { title: 'LOUIS VUITTON', subtitle: 'Cruise 2025', image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=800&h=450&fit=crop' },
   ];
 
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    const handleWheel = (e: WheelEvent) => {
+      if (isScrollingRef.current) return;
+      
+      e.preventDefault();
+      e.stopPropagation();
+      isScrollingRef.current = true;
+      
+      if (e.deltaY > 0) {
+        setCurrentIndex(prev => (prev + 1) % videos.length);
+      } else {
+        setCurrentIndex(prev => (prev - 1 + videos.length) % videos.length);
+      }
+      
+      setTimeout(() => {
+        isScrollingRef.current = false;
+      }, 400);
+    };
+
+    container.addEventListener('wheel', handleWheel, { passive: false });
+    return () => container.removeEventListener('wheel', handleWheel);
+  }, [videos.length]);
+
   return (
-    <div className="relative w-full h-full bg-white cursor-pointer pb-24" onClick={onExplore}>
-      <div className="h-full flex">
-        <div className="w-1/2 p-8 md:p-12 flex flex-col">
-          <motion.h1
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="font-display text-6xl md:text-8xl font-bold tracking-tight mb-12"
-          >
-            VIDEO
-          </motion.h1>
-
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.4 }}
-            className="flex-1 flex items-center"
-          >
-            <div className="border border-black/10 rounded-3xl p-6 w-full max-w-md">
-              <ul className="space-y-3">
-                {videoList.map((item, i) => (
-                  <motion.li
-                    key={item}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.5 + i * 0.05 }}
-                    className={`text-lg font-serif ${i === 0 ? 'font-bold' : 'text-black/50'} hover:text-black cursor-pointer transition-colors`}
-                  >
-                    {item}
-                  </motion.li>
-                ))}
-              </ul>
-            </div>
-          </motion.div>
-        </div>
-
-        <div className="w-1/2 relative flex items-center justify-center p-8">
-          <div className="relative w-full max-w-sm">
-            {[0, 1, 2, 3].map((i) => (
+    <div 
+      ref={containerRef}
+      className="relative w-full h-full bg-black flex items-center justify-center cursor-pointer" 
+      onClick={onExplore}
+    >
+      <motion.div
+        initial={{ opacity: 0, scale: 0.9 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ delay: 0.2 }}
+        className="relative w-[85%] max-w-4xl aspect-[16/9] bg-zinc-900 rounded-[2rem] p-3 shadow-2xl"
+        style={{
+          boxShadow: '0 0 0 4px #1a1a1a, 0 0 0 8px #0a0a0a, 0 25px 50px -12px rgba(0,0,0,0.8)',
+        }}
+      >
+        <div className="absolute top-1/2 -translate-y-1/2 left-0 w-1 h-16 bg-zinc-800 rounded-r-full" />
+        <div className="absolute top-[30%] -translate-y-1/2 right-0 w-1 h-8 bg-zinc-800 rounded-l-full" />
+        <div className="absolute top-[45%] -translate-y-1/2 right-0 w-1 h-12 bg-zinc-800 rounded-l-full" />
+        
+        <div className="w-full h-full bg-black rounded-[1.5rem] overflow-hidden flex">
+          <div className="w-[40%] h-full flex flex-col justify-center px-8 relative overflow-hidden">
+            <AnimatePresence mode="wait">
               <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 30 + i * 20 }}
-                animate={{ opacity: 1, y: i * 60 }}
-                transition={{ delay: 0.3 + i * 0.1 }}
-                className="absolute w-full aspect-video rounded-2xl overflow-hidden border-4 border-black/5 shadow-xl"
-                style={{
-                  zIndex: 4 - i,
-                  right: i * 20,
-                }}
+                key={currentIndex}
+                initial={{ opacity: 0, y: 50 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -50 }}
+                transition={{ duration: 0.4 }}
+                className="text-white"
+              >
+                <span className="text-xs text-white/40 tracking-widest">
+                  {String(currentIndex + 1).padStart(2, '0')} / {String(videos.length).padStart(2, '0')}
+                </span>
+                <h2 className="font-display text-3xl md:text-4xl font-bold tracking-tight mt-2 leading-tight">
+                  {videos[currentIndex].title}
+                </h2>
+                <p className="text-white/50 text-sm mt-2">
+                  {videos[currentIndex].subtitle}
+                </p>
+                
+                <div className="flex gap-1 mt-6">
+                  {videos.map((_, i) => (
+                    <div 
+                      key={i}
+                      className={`h-0.5 rounded-full transition-all duration-300 ${i === currentIndex ? 'w-6 bg-white' : 'w-2 bg-white/20'}`}
+                    />
+                  ))}
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+          
+          <div className="w-[60%] h-full relative overflow-hidden">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={currentIndex}
+                initial={{ opacity: 0, scale: 1.1 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{ duration: 0.4 }}
+                className="absolute inset-0"
               >
                 <img
-                  src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&h=340&fit=crop"
-                  alt={`Video ${i + 1}`}
+                  src={videos[currentIndex].image}
+                  alt={videos[currentIndex].title}
                   className="w-full h-full object-cover"
                 />
+                <div className="absolute inset-0 bg-gradient-to-r from-black/30 to-transparent" />
+                
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="w-14 h-14 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center">
+                    <div className="w-0 h-0 border-l-[12px] border-l-white border-t-[8px] border-t-transparent border-b-[8px] border-b-transparent ml-1" />
+                  </div>
+                </div>
               </motion.div>
-            ))}
+            </AnimatePresence>
           </div>
         </div>
-      </div>
+      </motion.div>
+      
+      <motion.p
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.6 }}
+        className="absolute bottom-12 left-1/2 -translate-x-1/2 text-white/30 text-sm"
+      >
+        Scroll to browse videos
+      </motion.p>
     </div>
   );
 }
