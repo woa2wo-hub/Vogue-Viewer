@@ -257,7 +257,7 @@ function HeroPage() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.3 }}
-        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 overflow-hidden z-10"
+        className="absolute left-[75%] top-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 overflow-hidden z-10"
       >
         <img
           src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=300&h=300&fit=crop"
