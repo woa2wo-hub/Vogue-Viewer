@@ -307,16 +307,21 @@ function FashionPage({ onExplore }: { onExplore: () => void }) {
 
 function CategoryPill({ 
   videoSrc, 
-  imageSrc 
+  imageSrc,
+  width = '280px',
+  height = '70px'
 }: { 
   videoSrc: string; 
   imageSrc: string;
+  width?: string;
+  height?: string;
 }) {
   const [isHovered, setIsHovered] = useState(false);
   
   return (
     <div 
-      className="w-56 h-20 rounded-full overflow-hidden relative"
+      className="rounded-full overflow-hidden relative"
+      style={{ width, height }}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
@@ -385,78 +390,99 @@ function PolaroidImages() {
 
 function CategoriesPage({ onExplore }: { onExplore: (path: string) => void }) {
   return (
-    <div className="relative w-full h-full bg-white">
+    <div className="relative w-full h-full bg-white overflow-hidden">
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.2 }}
-        className="absolute top-8 left-8"
+        className="absolute top-6 left-8"
       >
-        <span className="font-display text-2xl font-bold text-black tracking-[0.1em]">
+        <span className="font-display text-xl font-bold text-black tracking-[0.1em]">
           VOGUE
         </span>
       </motion.div>
 
-      <div className="h-full flex flex-col justify-center px-12 md:px-20">
-        <div className="space-y-12">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3 }}
-            className="flex items-center justify-between"
-          >
-            <h2 
-              className="font-display text-5xl md:text-7xl font-black tracking-tight cursor-pointer hover:text-black/60 transition-colors"
-              onClick={() => onExplore('/fashion')}
-            >
-              FASHION
-            </h2>
-            <div className="cursor-pointer" onClick={() => onExplore('/fashion')}>
-              <CategoryPill 
-                imageSrc="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=500&h=180&fit=crop"
-                videoSrc="https://cdn.coverr.co/videos/coverr-woman-in-a-photoshoot-5169/1080p.mp4"
-              />
-            </div>
-          </motion.div>
+      <motion.div
+        initial={{ opacity: 0, x: -30 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ delay: 0.3 }}
+        className="absolute top-[18%] left-[12%]"
+      >
+        <h2 
+          className="font-display text-[4.5vw] font-black tracking-tight cursor-pointer hover:text-black/60 transition-colors"
+          onClick={() => onExplore('/fashion')}
+        >
+          FASHION
+        </h2>
+      </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4 }}
-            className="flex items-center justify-between"
-          >
-            <div className="cursor-pointer" onClick={() => onExplore('/beauty')}>
-              <PolaroidImages />
-            </div>
-            <h2 
-              className="font-display text-5xl md:text-7xl font-black tracking-tight cursor-pointer hover:text-black/60 transition-colors"
-              onClick={() => onExplore('/beauty')}
-            >
-              BEAUTY
-            </h2>
-          </motion.div>
+      <motion.div
+        initial={{ opacity: 0, x: 30 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ delay: 0.35 }}
+        className="absolute top-[15%] right-[8%] cursor-pointer"
+        onClick={() => onExplore('/fashion')}
+      >
+        <CategoryPill 
+          imageSrc="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=500&h=180&fit=crop"
+          videoSrc="https://cdn.coverr.co/videos/coverr-woman-in-a-photoshoot-5169/1080p.mp4"
+          width="280px"
+          height="70px"
+        />
+      </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5 }}
-            className="flex items-center justify-between"
-          >
-            <h2 
-              className="font-display text-5xl md:text-7xl font-black tracking-tight cursor-pointer hover:text-black/60 transition-colors"
-              onClick={() => onExplore('/life')}
-            >
-              LIVING
-            </h2>
-            <div className="cursor-pointer" onClick={() => onExplore('/life')}>
-              <CategoryPill 
-                imageSrc="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=500&h=180&fit=crop"
-                videoSrc="https://cdn.coverr.co/videos/coverr-a-woman-walking-on-a-field-7447/1080p.mp4"
-              />
-            </div>
-          </motion.div>
-        </div>
-      </div>
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.4 }}
+        className="absolute top-[38%] left-[8%] cursor-pointer"
+        onClick={() => onExplore('/beauty')}
+      >
+        <PolaroidImages />
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0, x: 30 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ delay: 0.45 }}
+        className="absolute top-[42%] right-[10%]"
+      >
+        <h2 
+          className="font-display text-[4.5vw] font-black tracking-tight cursor-pointer hover:text-black/60 transition-colors"
+          onClick={() => onExplore('/beauty')}
+        >
+          BEAUTY
+        </h2>
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0, x: -30 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ delay: 0.5 }}
+        className="absolute top-[62%] left-[8%]"
+      >
+        <h2 
+          className="font-display text-[4.5vw] font-black tracking-tight cursor-pointer hover:text-black/60 transition-colors"
+          onClick={() => onExplore('/life')}
+        >
+          LIVING
+        </h2>
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0, x: 30 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ delay: 0.55 }}
+        className="absolute top-[65%] right-[5%] cursor-pointer"
+        onClick={() => onExplore('/life')}
+      >
+        <CategoryPill 
+          imageSrc="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=500&h=180&fit=crop"
+          videoSrc="https://cdn.coverr.co/videos/coverr-a-woman-walking-on-a-field-7447/1080p.mp4"
+          width="320px"
+          height="80px"
+        />
+      </motion.div>
     </div>
   );
 }
