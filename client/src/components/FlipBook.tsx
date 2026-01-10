@@ -247,7 +247,7 @@ function HeroPage() {
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.5, duration: 0.8 }}
-        className="absolute left-[75%] bottom-24 -translate-x-1/2 font-display text-[12vw] font-bold tracking-[0.05em] leading-none text-black z-10"
+        className="absolute left-[75%] bottom-8 -translate-x-1/2 font-display text-[12vw] font-bold tracking-[0.05em] leading-none text-black z-10"
         data-testid="hero-title"
       >
         VOGUE
