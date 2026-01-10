@@ -491,7 +491,7 @@ function BeautyPage({ onExplore }: { onExplore: () => void }) {
   return (
     <div className="relative w-full h-full cursor-pointer" onClick={onExplore}>
       <img
-        src="/attached_assets/4페이지_1768037088917.png"
+        src="/beauty-page.png"
         alt="Beauty editorial"
         className="absolute inset-0 w-full h-full object-cover"
       />
