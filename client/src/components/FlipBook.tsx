@@ -13,7 +13,10 @@ const pages = [
 ];
 
 export function FlipBook() {
-  const [currentPage, setCurrentPage] = useState(0);
+  const [currentPage, setCurrentPage] = useState(() => {
+    const saved = sessionStorage.getItem('vogue-current-page');
+    return saved ? parseInt(saved, 10) : 0;
+  });
   const [direction, setDirection] = useState<'forward' | 'backward'>('forward');
   const [, setLocation] = useLocation();
   const containerRef = useRef<HTMLDivElement>(null);
@@ -21,6 +24,10 @@ export function FlipBook() {
   const currentPageRef = useRef(0);
 
   currentPageRef.current = currentPage;
+
+  useEffect(() => {
+    sessionStorage.setItem('vogue-current-page', currentPage.toString());
+  }, [currentPage]);
 
   const goToPage = (targetPage: number) => {
     if (isAnimatingRef.current) return;
