@@ -771,12 +771,14 @@ function VideoPage({ onExplore }: { onExplore: () => void }) {
   const isScrollingRef = useRef(false);
   
   const videos = [
-    { title: 'TROYA', subtitle: 'Fashion Film 2025', image: 'https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=800&h=450&fit=crop' },
-    { title: 'VERSACE', subtitle: 'Fragrance Campaign', image: 'https://images.unsplash.com/photo-1558171813-4c088753af8f?w=800&h=450&fit=crop' },
-    { title: 'HERMÈS SKI', subtitle: 'Winter Collection', image: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800&h=450&fit=crop' },
-    { title: 'DIOR ROUGE', subtitle: 'Beauty Editorial', image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=800&h=450&fit=crop' },
-    { title: 'VOGUE', subtitle: 'The Independents', image: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?w=800&h=450&fit=crop' },
-    { title: 'LOUIS VUITTON', subtitle: 'Cruise 2025', image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=800&h=450&fit=crop' },
+    { title: 'Troya', image: 'https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=400&h=500&fit=crop' },
+    { title: 'Versace Fragrance', image: 'https://images.unsplash.com/photo-1558171813-4c088753af8f?w=400&h=500&fit=crop' },
+    { title: 'Hermès Ski', image: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?w=400&h=500&fit=crop' },
+    { title: 'Dior Rouge', image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&h=500&fit=crop' },
+    { title: 'Vogue The Independents', image: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?w=400&h=500&fit=crop' },
+    { title: 'Louis Vuitton Cruise', image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&h=500&fit=crop' },
+    { title: 'Jacquemus', image: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=400&h=500&fit=crop' },
+    { title: 'Vogue Pr Da Pra', image: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400&h=500&fit=crop' },
   ];
 
   useEffect(() => {
@@ -808,121 +810,90 @@ function VideoPage({ onExplore }: { onExplore: () => void }) {
   return (
     <div 
       ref={containerRef}
-      className="relative w-full h-full bg-black flex items-center justify-center cursor-pointer" 
+      className="relative w-full h-full bg-white cursor-pointer overflow-hidden" 
       onClick={onExplore}
     >
-      <motion.div
-        initial={{ opacity: 0, scale: 0.9 }}
-        animate={{ opacity: 1, scale: 1 }}
+      <motion.h1
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.2 }}
-        className="relative w-[85%] max-w-4xl aspect-[16/9] bg-zinc-900 rounded-[2rem] p-3 shadow-2xl"
-        style={{
-          boxShadow: '0 0 0 4px #1a1a1a, 0 0 0 8px #0a0a0a, 0 25px 50px -12px rgba(0,0,0,0.8)',
-        }}
+        className="absolute top-8 left-10 font-display text-6xl md:text-7xl font-bold tracking-tight text-black"
       >
-        <div className="absolute top-1/2 -translate-y-1/2 left-0 w-1 h-16 bg-zinc-800 rounded-r-full" />
-        <div className="absolute top-[30%] -translate-y-1/2 right-0 w-1 h-8 bg-zinc-800 rounded-l-full" />
-        <div className="absolute top-[45%] -translate-y-1/2 right-0 w-1 h-12 bg-zinc-800 rounded-l-full" />
-        
-        <div className="w-full h-full bg-black rounded-[1.5rem] overflow-hidden flex">
-          <div className="w-[40%] h-full flex flex-col justify-center px-8 relative overflow-hidden">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={currentIndex}
-                initial={{ opacity: 0, y: 50 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -50 }}
-                transition={{ duration: 0.4 }}
-                className="text-white"
-              >
-                <span className="text-xs text-white/40 tracking-widest">
-                  {String(currentIndex + 1).padStart(2, '0')} / {String(videos.length).padStart(2, '0')}
-                </span>
-                <h2 className="font-display text-3xl md:text-4xl font-bold tracking-tight mt-2 leading-tight">
-                  {videos[currentIndex].title}
-                </h2>
-                <p className="text-white/50 text-sm mt-2">
-                  {videos[currentIndex].subtitle}
-                </p>
-                
-                <div className="flex gap-1 mt-6">
-                  {videos.map((_, i) => (
-                    <div 
-                      key={i}
-                      className={`h-0.5 rounded-full transition-all duration-300 ${i === currentIndex ? 'w-6 bg-white' : 'w-2 bg-white/20'}`}
-                    />
-                  ))}
-                </div>
-              </motion.div>
-            </AnimatePresence>
+        VIDEO
+      </motion.h1>
+
+      <div className="absolute top-[15%] left-[8%] w-[55%] h-[70%]">
+        <div 
+          className="w-full h-full rounded-[2rem] border-2 border-black/10 bg-white overflow-hidden flex"
+          style={{ aspectRatio: '16/9' }}
+        >
+          <div className="w-[45%] h-full p-6 flex flex-col justify-center">
+            <div className="space-y-2">
+              {videos.map((video, i) => (
+                <motion.p
+                  key={video.title}
+                  animate={{ 
+                    opacity: i === currentIndex ? 1 : 0.3,
+                    fontWeight: i === currentIndex ? 700 : 400,
+                  }}
+                  transition={{ duration: 0.3 }}
+                  className="font-serif text-sm md:text-base text-black cursor-pointer hover:opacity-80 transition-opacity"
+                  style={{ fontStyle: i === currentIndex ? 'normal' : 'italic' }}
+                >
+                  {video.title}
+                </motion.p>
+              ))}
+            </div>
           </div>
           
-          <div className="w-[60%] h-full relative overflow-hidden">
-            {[-1, 1].map((offset) => {
-              const idx = (currentIndex + offset + videos.length) % videos.length;
-              return (
-                <motion.div
-                  key={`preview-${offset}`}
-                  className="absolute rounded-lg overflow-hidden"
-                  style={{
-                    width: '70%',
-                    height: '60%',
-                    top: '50%',
-                    left: '50%',
-                    zIndex: 0,
-                  }}
-                  animate={{
-                    x: offset === -1 ? '-85%' : '15%',
-                    y: '-50%',
-                    scale: 0.7,
-                    opacity: 0.4,
-                  }}
-                  transition={{ duration: 0.4 }}
-                >
-                  <img
-                    src={videos[idx].image}
-                    alt=""
-                    className="w-full h-full object-cover"
-                  />
-                </motion.div>
-              );
-            })}
-            
+          <div className="w-[55%] h-full relative overflow-hidden">
             <AnimatePresence mode="wait">
               <motion.div
                 key={currentIndex}
-                initial={{ opacity: 0, scale: 1.1 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
                 transition={{ duration: 0.4 }}
-                className="absolute inset-0 z-10"
+                className="absolute inset-0"
               >
                 <img
                   src={videos[currentIndex].image}
                   alt={videos[currentIndex].title}
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-r from-black/30 to-transparent" />
-                
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="w-14 h-14 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center">
-                    <div className="w-0 h-0 border-l-[12px] border-l-white border-t-[8px] border-t-transparent border-b-[8px] border-b-transparent ml-1" />
-                  </div>
-                </div>
               </motion.div>
             </AnimatePresence>
           </div>
         </div>
-      </motion.div>
-      
-      <motion.p
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.6 }}
-        className="absolute bottom-12 left-1/2 -translate-x-1/2 text-white/30 text-sm"
-      >
-        Scroll to browse videos
-      </motion.p>
+      </div>
+
+      <div className="absolute top-[10%] right-[5%] w-[28%]">
+        {[0, 1, 2, 3].map((offset) => {
+          const idx = (currentIndex + offset) % videos.length;
+          return (
+            <motion.div
+              key={`stack-${offset}`}
+              className="absolute w-full overflow-hidden rounded-xl shadow-lg"
+              style={{
+                aspectRatio: '4/5',
+              }}
+              animate={{
+                y: offset * 110,
+                scale: 1 - offset * 0.02,
+                opacity: 1 - offset * 0.15,
+                zIndex: 10 - offset,
+              }}
+              transition={{ duration: 0.4, ease: 'easeOut' }}
+            >
+              <img
+                src={videos[idx].image}
+                alt=""
+                className="w-full h-full object-cover"
+              />
+            </motion.div>
+          );
+        })}
+      </div>
     </div>
   );
 }
