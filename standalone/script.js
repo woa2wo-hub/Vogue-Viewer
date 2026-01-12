@@ -93,7 +93,7 @@ animateCursor();
 
 // ========================================
 // Page Navigation
-// 3D flip effect with rotateY
+// Slide effect (daikuhara.jp style)
 // ========================================
 
 function goToPage(targetPage) {
@@ -104,30 +104,30 @@ function goToPage(targetPage) {
   isAnimating = true;
   direction = targetPage > currentPage ? 'forward' : 'backward';
   
-  const currentEl = document.querySelector('.page.active');
-  const targetEl = document.querySelector(`.page[data-page="${targetPage}"]`);
-  
-  // Exit animation
-  currentEl.classList.remove('active');
-  currentEl.classList.add(direction === 'forward' ? 'exit-forward' : 'exit-backward');
-  
-  // Enter animation (after transition)
-  setTimeout(() => {
-    currentEl.classList.remove('exit-forward', 'exit-backward');
-    targetEl.classList.add('active');
+  // Update all pages positions
+  document.querySelectorAll('.page').forEach((page, index) => {
+    page.classList.remove('active', 'past', 'future');
     
-    currentPage = targetPage;
-    updateIndicators();
-    
-    // Reset culture state when leaving
-    if (targetPage !== 4) {
-      resetCultureCards();
+    if (index < targetPage) {
+      page.classList.add('past');
+    } else if (index > targetPage) {
+      page.classList.add('future');
+    } else {
+      page.classList.add('active');
     }
-    
-    setTimeout(() => {
-      isAnimating = false;
-    }, 100);
-  }, 800);
+  });
+  
+  currentPage = targetPage;
+  updateIndicators();
+  
+  // Reset culture state when leaving
+  if (targetPage !== 4) {
+    resetCultureCards();
+  }
+  
+  setTimeout(() => {
+    isAnimating = false;
+  }, 1000);
 }
 
 function updateIndicators() {

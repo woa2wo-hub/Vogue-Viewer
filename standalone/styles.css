@@ -47,8 +47,7 @@ body {
   width: 100vw;
   height: 100vh;
   overflow: hidden;
-  background: #fff;
-  perspective: 2500px;
+  background: #000;
 }
 
 .page {
@@ -57,28 +56,30 @@ body {
   left: 0;
   width: 100%;
   height: 100%;
-  opacity: 0;
-  visibility: hidden;
-  transform-style: preserve-3d;
-  transform-origin: left center;
-  transform: rotateY(90deg) scale(0.95);
-  transition: all 0.8s cubic-bezier(0.645, 0.045, 0.355, 1);
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(100%);
+  transition: all 1s cubic-bezier(0.76, 0, 0.24, 1);
 }
 
+/* Active page - centered */
 .page.active {
   opacity: 1;
   visibility: visible;
-  transform: rotateY(0deg) scale(1);
+  transform: translateY(0) scale(1);
 }
 
-.page.exit-forward {
+/* Past pages - slide up and out */
+.page.past {
   opacity: 0;
-  transform: rotateY(-90deg) scale(0.95);
+  transform: translateY(-100%) scale(0.9);
 }
 
-.page.exit-backward {
-  opacity: 0;
-  transform: rotateY(90deg) scale(0.95);
+/* Future pages - below, ready to enter */
+.page.future {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(100%);
 }
 
 /* ========================================

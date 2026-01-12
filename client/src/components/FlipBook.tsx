@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { useLocation } from 'wouter';
 import { TopNav } from './TopNav';
 
@@ -118,57 +118,46 @@ export function FlipBook() {
     }
   };
 
-  const pageVariants = {
-    enter: (dir: 'forward' | 'backward') => ({
-      rotateY: dir === 'forward' ? 90 : -90,
-      opacity: 0,
-      scale: 0.95,
-    }),
-    center: {
-      rotateY: 0,
-      opacity: 1,
-      scale: 1,
-    },
-    exit: (dir: 'forward' | 'backward') => ({
-      rotateY: dir === 'forward' ? -90 : 90,
-      opacity: 0,
-      scale: 0.95,
-    }),
-  };
-
   return (
     <div
       ref={containerRef}
-      className="fixed inset-0 w-screen h-screen overflow-hidden bg-white"
+      className="fixed inset-0 w-screen h-screen overflow-hidden bg-black"
       data-testid="flip-book"
-      style={{ perspective: '2500px' }}
     >
-      <AnimatePresence mode="wait" custom={direction}>
-        <motion.div
-          key={currentPage}
-          custom={direction}
-          variants={pageVariants}
-          initial="enter"
-          animate="center"
-          exit="exit"
-          transition={{
-            duration: 0.8,
-            ease: [0.645, 0.045, 0.355, 1],
-          }}
-          className="absolute inset-0 w-full h-full"
-          style={{
-            transformStyle: 'preserve-3d',
-            transformOrigin: 'left center',
-          }}
-        >
-          <PageContent
-            page={pages[currentPage]}
-            onExplore={handleExplore}
-            onGoToNextPage={() => goToPage(currentPage + 1)}
-            onGoToPrevPage={() => goToPage(currentPage - 1)}
-          />
-        </motion.div>
-      </AnimatePresence>
+      {pages.map((page, index) => {
+        const isActive = index === currentPage;
+        const isPast = index < currentPage;
+        const isFuture = index > currentPage;
+        
+        return (
+          <motion.div
+            key={page.key}
+            className="absolute inset-0 w-full h-full"
+            initial={false}
+            animate={{
+              y: isPast ? '-100%' : isFuture ? '100%' : '0%',
+              scale: isPast ? 0.9 : 1,
+              opacity: isPast ? 0 : 1,
+            }}
+            transition={{
+              duration: 1,
+              ease: [0.76, 0, 0.24, 1],
+            }}
+            style={{
+              zIndex: pages.length - index,
+            }}
+          >
+            {(isActive || Math.abs(index - currentPage) <= 1) && (
+              <PageContent
+                page={page}
+                onExplore={handleExplore}
+                onGoToNextPage={() => goToPage(currentPage + 1)}
+                onGoToPrevPage={() => goToPage(currentPage - 1)}
+              />
+            )}
+          </motion.div>
+        );
+      })}
 
       <div className="fixed right-8 top-1/2 -translate-y-1/2 z-40 flex flex-col gap-3">
         {pages.map((_, index) => (
