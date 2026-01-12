@@ -30,6 +30,26 @@ export function TopNav() {
         onMouseLeave={() => setIsVisible(false)}
         data-testid="top-nav-trigger"
       >
+        {!isVisible && (
+          <motion.div
+            className="absolute top-0 left-0 right-0 h-[2px] overflow-hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 1 }}
+          >
+            <motion.div
+              className="h-full bg-gradient-to-r from-transparent via-white/60 to-transparent"
+              animate={{
+                x: ['-100%', '100%'],
+              }}
+              transition={{
+                duration: 3,
+                repeat: Infinity,
+                ease: 'linear',
+              }}
+            />
+          </motion.div>
+        )}
         <AnimatePresence>
           {isVisible && (
             <motion.nav
