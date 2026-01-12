@@ -32,20 +32,20 @@ export function TopNav() {
       >
         {!isVisible && (
           <motion.div
-            className="absolute top-4 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1"
+            className="absolute top-4 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 mix-blend-difference"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 1.5 }}
           >
             <motion.div
-              className="text-white/70 text-[10px] tracking-[0.3em] uppercase font-medium"
-              animate={{ opacity: [0.4, 1, 0.4] }}
+              className="text-white text-[10px] tracking-[0.3em] uppercase font-medium"
+              animate={{ opacity: [0.5, 1, 0.5] }}
               transition={{ duration: 2, repeat: Infinity }}
             >
               Menu
             </motion.div>
             <motion.div
-              className="text-white/70"
+              className="text-white"
               animate={{ y: [0, 4, 0] }}
               transition={{ duration: 1, repeat: Infinity, ease: 'easeInOut' }}
             >
