@@ -5,7 +5,6 @@ import { TopNav } from './TopNav';
 import { IntroPage } from './IntroPage';
 
 const pages = [
-  { key: 'intro-white', type: 'intro-white' as const },
   { key: 'intro-black', type: 'intro-black' as const },
   { key: 'hero', type: 'hero' as const },
   { key: 'fashion', type: 'fashion' as const, path: '/fashion' },
@@ -149,7 +148,7 @@ export function FlipBook() {
         ))}
       </div>
 
-      <TopNav isDarkBg={currentPage !== 0 && currentPage !== 2 && currentPage !== 4 && currentPage !== 7} />
+      <TopNav isDarkBg={currentPage !== 1 && currentPage !== 3 && currentPage !== 6} />
     </div>
   );
 }
@@ -162,10 +161,6 @@ interface PageContentProps {
 }
 
 function PageContent({ page, onExplore, onGoToNextPage, onGoToPrevPage }: PageContentProps) {
-  if (page.type === 'intro-white') {
-    return <IntroPage isDark={false} />;
-  }
-
   if (page.type === 'intro-black') {
     return <IntroPage isDark={true} />;
   }
