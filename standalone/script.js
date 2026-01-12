@@ -136,8 +136,8 @@ function updateIndicators() {
   // Update nav hint color based on page background
   const navHint = document.getElementById('navHint');
   if (navHint) {
-    // Pages 0 (Hero) and 2 (Categories) have light backgrounds
-    const isLightBg = currentPage === 0 || currentPage === 2;
+    // Pages 0 (Hero), 2 (Categories), 5 (Video) have light backgrounds
+    const isLightBg = currentPage === 0 || currentPage === 2 || currentPage === 5;
     navHint.classList.toggle('light', isLightBg);
     navHint.classList.toggle('dark', !isLightBg);
   }
