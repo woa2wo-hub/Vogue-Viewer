@@ -2,8 +2,11 @@ import { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { useLocation } from 'wouter';
 import { TopNav } from './TopNav';
+import { IntroPage } from './IntroPage';
 
 const pages = [
+  { key: 'intro-white', type: 'intro-white' as const },
+  { key: 'intro-black', type: 'intro-black' as const },
   { key: 'hero', type: 'hero' as const },
   { key: 'fashion', type: 'fashion' as const, path: '/fashion' },
   { key: 'categories', type: 'categories' as const },
@@ -146,7 +149,7 @@ export function FlipBook() {
         ))}
       </div>
 
-      <TopNav isDarkBg={currentPage !== 0 && currentPage !== 2 && currentPage !== 5} />
+      <TopNav isDarkBg={currentPage !== 0 && currentPage !== 2 && currentPage !== 4 && currentPage !== 7} />
     </div>
   );
 }
@@ -159,6 +162,14 @@ interface PageContentProps {
 }
 
 function PageContent({ page, onExplore, onGoToNextPage, onGoToPrevPage }: PageContentProps) {
+  if (page.type === 'intro-white') {
+    return <IntroPage isDark={false} />;
+  }
+
+  if (page.type === 'intro-black') {
+    return <IntroPage isDark={true} />;
+  }
+
   if (page.type === 'hero') {
     return <HeroPage />;
   }
