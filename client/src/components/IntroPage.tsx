@@ -5,25 +5,25 @@ import { RGBELoader } from 'three/examples/jsm/loaders/RGBELoader.js';
 
 interface IntroPageProps {
   isDark?: boolean;
+  onTransition?: () => void;
 }
 
-export function IntroPage({ isDark = false }: IntroPageProps) {
+export function IntroPage({ isDark = false, onTransition }: IntroPageProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isLoaded, setIsLoaded] = useState(false);
+  const spinSpeedRef = useRef(0);
+  const isTransitioningRef = useRef(false);
 
   useEffect(() => {
     if (!containerRef.current) return;
 
     const container = containerRef.current;
     
-    // Scene
     const scene = new THREE.Scene();
 
-    // Camera
     const camera = new THREE.PerspectiveCamera(75, container.clientWidth / container.clientHeight, 0.1, 1000);
     camera.position.z = 5;
 
-    // Renderer
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setSize(container.clientWidth, container.clientHeight);
     renderer.setPixelRatio(window.devicePixelRatio);
@@ -32,7 +32,6 @@ export function IntroPage({ isDark = false }: IntroPageProps) {
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     container.appendChild(renderer.domElement);
 
-    // Lights
     const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
     scene.add(ambientLight);
 
@@ -40,7 +39,6 @@ export function IntroPage({ isDark = false }: IntroPageProps) {
     pointLight.position.set(5, 5, 5);
     scene.add(pointLight);
 
-    // Load GLB model
     const loader = new GLTFLoader();
     let vogueModel: THREE.Group | null = null;
 
@@ -70,14 +68,12 @@ export function IntroPage({ isDark = false }: IntroPageProps) {
       console.error('Model load error:', error);
     });
 
-    // Load HDR environment
     const rgbeLoader = new RGBELoader();
     rgbeLoader.load('/hdri.hdr', (texture) => {
       texture.mapping = THREE.EquirectangularReflectionMapping;
       scene.environment = texture;
     });
 
-    // Mouse tracking
     let mouseX = 0;
     let mouseY = 0;
 
@@ -88,14 +84,43 @@ export function IntroPage({ isDark = false }: IntroPageProps) {
 
     window.addEventListener('mousemove', handleMouseMove);
 
-    // Animation loop
+    // Scroll handler for spin effect
+    const handleWheel = (e: WheelEvent) => {
+      if (isTransitioningRef.current) return;
+      e.preventDefault();
+      e.stopPropagation();
+      
+      // Add spin speed based on scroll
+      spinSpeedRef.current += e.deltaY * 0.002;
+      
+      // If spinning fast enough, trigger transition
+      if (Math.abs(spinSpeedRef.current) > 0.3) {
+        isTransitioningRef.current = true;
+        // Continue spinning for a moment then transition
+        setTimeout(() => {
+          onTransition?.();
+        }, 800);
+      }
+    };
+
+    container.addEventListener('wheel', handleWheel, { passive: false });
+
     let animationId: number;
     const animate = () => {
       animationId = requestAnimationFrame(animate);
 
       if (vogueModel && scene.environment) {
-        vogueModel.rotation.y += (mouseX * 0.5 - vogueModel.rotation.y) * 0.05;
-        vogueModel.rotation.x += (-mouseY * 0.3 - vogueModel.rotation.x) * 0.05;
+        // Apply spin from scroll
+        vogueModel.rotation.y += spinSpeedRef.current;
+        
+        // Apply mouse influence (reduced when spinning)
+        if (Math.abs(spinSpeedRef.current) < 0.1) {
+          vogueModel.rotation.y += (mouseX * 0.5 - vogueModel.rotation.y) * 0.02;
+          vogueModel.rotation.x += (-mouseY * 0.3 - vogueModel.rotation.x) * 0.05;
+        }
+        
+        // Gradually slow down spin
+        spinSpeedRef.current *= 0.98;
       }
 
       renderer.render(scene, camera);
@@ -103,7 +128,6 @@ export function IntroPage({ isDark = false }: IntroPageProps) {
 
     animate();
 
-    // Resize handler
     const handleResize = () => {
       if (!container) return;
       camera.aspect = container.clientWidth / container.clientHeight;
@@ -113,17 +137,17 @@ export function IntroPage({ isDark = false }: IntroPageProps) {
 
     window.addEventListener('resize', handleResize);
 
-    // Cleanup
     return () => {
       cancelAnimationFrame(animationId);
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('resize', handleResize);
+      container.removeEventListener('wheel', handleWheel);
       renderer.dispose();
       if (container.contains(renderer.domElement)) {
         container.removeChild(renderer.domElement);
       }
     };
-  }, []);
+  }, [onTransition]);
 
   return (
     <div 

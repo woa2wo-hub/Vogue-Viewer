@@ -163,7 +163,7 @@ interface PageContentProps {
 
 function PageContent({ page, onExplore, onGoToNextPage, onGoToPrevPage }: PageContentProps) {
   if (page.type === 'intro-black') {
-    return <IntroPage isDark={true} />;
+    return <IntroPage isDark={true} onTransition={onGoToNextPage} />;
   }
 
   if (page.type === 'hero') {
