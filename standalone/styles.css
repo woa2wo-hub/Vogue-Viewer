@@ -1,5 +1,6 @@
 /* ========================================
-   VOGUE Magazine - Styles (React 버전과 동일)
+   VOGUE Magazine - Styles
+   React 버전과 100% 동일하게
    ======================================== */
 
 * {
@@ -16,41 +17,28 @@ body {
 }
 
 /* ========================================
-   Custom Cursor (Spring Animation)
+   Custom Cursor
+   - 75x75px white circle
+   - mix-blend-mode: difference
+   - Spring animation (damping: 20, stiffness: 150)
    ======================================== */
 
 .custom-cursor {
   position: fixed;
-  width: 20px;
-  height: 20px;
-  border: 2px solid #000;
+  width: 75px;
+  height: 75px;
+  background: white;
   border-radius: 50%;
   pointer-events: none;
   z-index: 9999;
   mix-blend-mode: difference;
-}
-
-.cursor-dot {
-  position: absolute;
-  top: 50%;
-  left: 50%;
   transform: translate(-50%, -50%);
-  width: 4px;
-  height: 4px;
-  background: #000;
-  border-radius: 50%;
-}
-
-.custom-cursor.light {
-  border-color: #fff;
-}
-
-.custom-cursor.light .cursor-dot {
-  background: #fff;
+  transition: transform 0.1s ease-out;
 }
 
 /* ========================================
    FlipBook Container
+   - perspective: 2500px
    ======================================== */
 
 .flipbook {
@@ -59,8 +47,9 @@ body {
   left: 0;
   width: 100vw;
   height: 100vh;
-  perspective: 2500px;
   overflow: hidden;
+  background: #fff;
+  perspective: 2500px;
 }
 
 .page {
@@ -73,42 +62,35 @@ body {
   visibility: hidden;
   transform-style: preserve-3d;
   transform-origin: left center;
-  transition: opacity 0.8s cubic-bezier(0.645, 0.045, 0.355, 1),
-              transform 0.8s cubic-bezier(0.645, 0.045, 0.355, 1);
+  transform: rotateY(90deg) scale(0.95);
+  transition: all 0.8s cubic-bezier(0.645, 0.045, 0.355, 1);
 }
 
 .page.active {
   opacity: 1;
   visibility: visible;
-  transform: rotateY(0deg);
+  transform: rotateY(0deg) scale(1);
 }
 
 .page.exit-forward {
-  transform: rotateY(-90deg);
   opacity: 0;
+  transform: rotateY(-90deg) scale(0.95);
 }
 
 .page.exit-backward {
-  transform: rotateY(90deg);
   opacity: 0;
-}
-
-.page.enter-forward {
-  transform: rotateY(90deg);
-}
-
-.page.enter-backward {
-  transform: rotateY(-90deg);
+  transform: rotateY(90deg) scale(0.95);
 }
 
 /* ========================================
-   Page 1: Hero
+   Page 0: Hero
    ======================================== */
 
-.page-1 {
+.page-hero {
   background: #fff;
 }
 
+/* Left half: image */
 .hero-left {
   position: absolute;
   left: 0;
@@ -124,6 +106,7 @@ body {
   object-fit: cover;
 }
 
+/* Right half: white */
 .hero-right {
   position: absolute;
   right: 0;
@@ -133,19 +116,7 @@ body {
   background: #fff;
 }
 
-.hero-logo {
-  position: absolute;
-  left: 75%;
-  bottom: 32px;
-  transform: translateX(-50%);
-  font-size: 12vw;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  line-height: 1;
-  color: #000;
-  z-index: 10;
-}
-
+/* Thumbnail: 75% horizontal, 50% vertical, 128x128 */
 .hero-thumbnail {
   position: absolute;
   left: 75%;
@@ -163,16 +134,30 @@ body {
   object-fit: cover;
 }
 
+/* Logo: 75% horizontal, bottom 32px, 12vw */
+.hero-logo {
+  position: absolute;
+  left: 75%;
+  bottom: 32px;
+  transform: translateX(-50%);
+  font-size: 12vw;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  color: #000;
+  z-index: 10;
+}
+
 /* ========================================
-   Page 2: Fashion
+   Page 1: Fashion
    ======================================== */
 
-.page-2 {
+.page-fashion {
   background: #000;
   cursor: pointer;
 }
 
-.fashion-video-bg {
+.fashion-bg-video {
   position: absolute;
   top: 0;
   left: 0;
@@ -181,12 +166,17 @@ body {
   object-fit: cover;
 }
 
+/* Overlay: bg-black/20 */
 .fashion-overlay {
   position: absolute;
-  inset: 0;
-  background: rgba(0,0,0,0.2);
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.2);
 }
 
+/* Logo: top-8 left-8, 24px */
 .fashion-logo {
   position: absolute;
   top: 32px;
@@ -195,96 +185,148 @@ body {
   font-weight: 700;
   color: #fff;
   letter-spacing: 0.1em;
+  z-index: 10;
 }
 
-.fashion-content {
+/* Bottom content: pb-32 */
+.fashion-bottom {
   position: absolute;
   bottom: 128px;
   left: 50%;
   transform: translateX(-50%);
   text-align: center;
-  color: #fff;
+  z-index: 10;
 }
 
+/* Label: text-white/80 text-sm tracking-[0.3em] uppercase mb-4 */
 .fashion-label {
-  font-size: 14px;
-  text-transform: uppercase;
-  letter-spacing: 0.3em;
-  opacity: 0.8;
-  margin-bottom: 16px;
   display: block;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
 }
 
-.fashion-title {
-  font-size: clamp(20px, 3vw, 30px);
-  line-height: 1.6;
-  max-width: 600px;
+/* Headline: text-2xl md:text-3xl leading-relaxed max-w-2xl */
+.fashion-headline {
+  color: #fff;
+  font-size: clamp(24px, 3vw, 30px);
   font-weight: 400;
+  line-height: 1.6;
+  max-width: 672px;
+  padding: 0 32px;
 }
 
 /* ========================================
-   Page 3: Categories
+   Page 2: Categories
    ======================================== */
 
-.page-3 {
+.page-categories {
   background: #fff;
   overflow: hidden;
 }
 
+/* Logo: top-6 left-8, 20px */
 .cat-logo {
   position: absolute;
   top: 24px;
   left: 32px;
   font-size: 20px;
   font-weight: 700;
+  color: #000;
   letter-spacing: 0.1em;
+  z-index: 10;
 }
 
-.cat-fashion-text {
+/* Category text: 4vw font-black */
+.cat-text {
   position: absolute;
-  top: 22%;
-  left: 25%;
   font-size: 4vw;
   font-weight: 900;
+  letter-spacing: -0.02em;
+  color: #000;
   cursor: pointer;
-  transition: opacity 0.3s;
+  transition: color 0.3s ease;
 }
 
-.cat-fashion-text:hover { opacity: 0.6; }
+.cat-text:hover {
+  color: rgba(0, 0, 0, 0.6);
+}
 
+/* FASHION: top-22% left-25% */
+.cat-fashion-text {
+  top: 22%;
+  left: 25%;
+}
+
+/* Fashion pill: top-20% right-22%, 250x65 */
 .cat-fashion-pill {
-  position: absolute;
   top: 20%;
   right: 22%;
   width: 250px;
   height: 65px;
+}
+
+/* BEAUTY: top-45% right-25% */
+.cat-beauty-text {
+  top: 45%;
+  right: 25%;
+}
+
+/* LIVING: top-65% left-22% */
+.cat-living-text {
+  top: 65%;
+  left: 22%;
+}
+
+/* Living pill: top-68% right-20%, 280x70 */
+.cat-living-pill {
+  top: 68%;
+  right: 20%;
+  width: 280px;
+  height: 70px;
+}
+
+/* Category pill: rounded-full, grayscale image */
+.cat-pill {
+  position: absolute;
   border-radius: 9999px;
   overflow: hidden;
   cursor: pointer;
 }
 
-.cat-fashion-pill .pill-image,
-.cat-fashion-pill .pill-video {
+.cat-pill .pill-img {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-.cat-fashion-pill .pill-image {
   filter: grayscale(1);
-  transition: opacity 0.3s;
+  transition: opacity 0.3s ease;
 }
 
-.cat-fashion-pill .pill-video {
+.cat-pill .pill-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   opacity: 0;
-  transition: opacity 0.3s;
+  transition: opacity 0.3s ease;
 }
 
-.cat-fashion-pill:hover .pill-image { opacity: 0; }
-.cat-fashion-pill:hover .pill-video { opacity: 1; }
+.cat-pill:hover .pill-img {
+  opacity: 0;
+}
 
+.cat-pill:hover .pill-video {
+  opacity: 1;
+}
+
+/* Polaroids: top-42% left-22%, flex gap-1 */
 .cat-polaroids {
   position: absolute;
   top: 42%;
@@ -294,12 +336,13 @@ body {
   cursor: pointer;
 }
 
+/* Polaroid: w-14 h-20 (56x80), p-1, shadow-md */
 .polaroid {
   width: 56px;
   height: 80px;
   background: #fff;
   padding: 4px;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
 }
 
 .polaroid img {
@@ -308,7 +351,8 @@ body {
   object-fit: cover;
 }
 
-.polaroid-video {
+/* Polaroid video: w-72 h-20 (288x80), rounded-lg */
+.cat-polaroid-video {
   position: absolute;
   top: 42%;
   left: 22%;
@@ -317,95 +361,38 @@ body {
   border-radius: 8px;
   overflow: hidden;
   display: none;
+  cursor: pointer;
 }
 
-.polaroid-video video {
+.cat-polaroid-video video {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.cat-polaroids:hover + .polaroid-video,
-.polaroid-video.show {
+.cat-polaroid-video.show {
   display: block;
 }
 
-.cat-polaroids:hover {
-  display: none;
-}
-
-.cat-beauty-text {
-  position: absolute;
-  top: 45%;
-  right: 25%;
-  font-size: 4vw;
-  font-weight: 900;
-  cursor: pointer;
-  transition: opacity 0.3s;
-}
-
-.cat-beauty-text:hover { opacity: 0.6; }
-
-.cat-living-text {
-  position: absolute;
-  top: 65%;
-  left: 22%;
-  font-size: 4vw;
-  font-weight: 900;
-  cursor: pointer;
-  transition: opacity 0.3s;
-}
-
-.cat-living-text:hover { opacity: 0.6; }
-
-.cat-living-pill {
-  position: absolute;
-  top: 68%;
-  right: 20%;
-  width: 280px;
-  height: 70px;
-  border-radius: 9999px;
-  overflow: hidden;
-  cursor: pointer;
-}
-
-.cat-living-pill .pill-image,
-.cat-living-pill .pill-video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.cat-living-pill .pill-image {
-  filter: grayscale(1);
-  transition: opacity 0.3s;
-}
-
-.cat-living-pill .pill-video {
-  opacity: 0;
-  transition: opacity 0.3s;
-}
-
-.cat-living-pill:hover .pill-image { opacity: 0; }
-.cat-living-pill:hover .pill-video { opacity: 1; }
-
 /* ========================================
-   Page 4: Beauty (Stamp Trail)
+   Page 3: Beauty
    ======================================== */
 
-.page-4 {
+.page-beauty {
   overflow: hidden;
   cursor: pointer;
 }
 
 .beauty-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
+/* Logo: top-8 left-8, white */
 .beauty-logo {
   position: absolute;
   top: 32px;
@@ -417,21 +404,27 @@ body {
   z-index: 50;
 }
 
+/* Stamp container */
 .stamp-container {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
+  z-index: 10;
 }
 
+/* Stamp: w-20 h-20 (80x80), rounded-full, shadow-2xl */
 .stamp {
   position: absolute;
   width: 80px;
   height: 80px;
   border-radius: 50%;
   overflow: hidden;
-  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
   animation: stampPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-  transform: translate(-50%, -50%) scale(0);
 }
 
 .stamp img {
@@ -441,19 +434,26 @@ body {
 }
 
 @keyframes stampPop {
-  0% { transform: translate(-50%, -50%) scale(0) rotate(-20deg); opacity: 0; }
-  100% { transform: translate(-50%, -50%) scale(var(--scale, 1)) rotate(var(--rotation, 0deg)); opacity: 0.9; }
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0) rotate(calc(var(--rotation) - 20deg));
+  }
+  100% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(var(--scale)) rotate(var(--rotation));
+  }
 }
 
 /* ========================================
-   Page 5: Culture (Expanding Cards)
+   Page 4: Culture
    ======================================== */
 
-.page-5 {
+.page-culture {
   background: #000;
   overflow: hidden;
 }
 
+/* Logo: top-8 left-8, white */
 .culture-logo {
   position: absolute;
   top: 32px;
@@ -465,30 +465,40 @@ body {
   z-index: 50;
 }
 
+/* Card: w-[280px] h-[340px] md:w-[320px] md:h-[400px], rounded-2xl */
 .culture-card {
   position: absolute;
   width: 280px;
   height: 340px;
   border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
   cursor: pointer;
-  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
-              width 0.6s ease,
-              height 0.6s ease;
   transform: scale(0.6);
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.culture-card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+@media (min-width: 768px) {
+  .culture-card {
+    width: 320px;
+    height: 400px;
+  }
 }
 
 .culture-card.expanded {
   transform: scale(1);
 }
 
+.culture-card img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Badge: w-8 h-8 (32x32), rounded-full, bg-[#00D8A3] */
 .card-badge {
   position: absolute;
   top: 16px;
@@ -497,80 +507,111 @@ body {
   height: 32px;
   border-radius: 50%;
   background: #00D8A3;
+  z-index: 10;
 }
 
-.card-new {
+/* NEW bubble: w-16 h-16 (64x64), -rotate-12 */
+.card-new-bubble {
   position: absolute;
   top: 16px;
   right: 16px;
-  width: 60px;
-  height: 60px;
-  background: #fff;
-  border-radius: 8px 8px 8px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 12px;
-  font-weight: 700;
+  width: 64px;
+  height: 64px;
   transform: rotate(-12deg);
+  z-index: 10;
 }
 
-.card-info {
+.card-new-bubble svg {
+  width: 100%;
+  height: 100%;
+}
+
+.card-new-bubble span {
   position: absolute;
-  inset: 0;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 14px;
+  font-weight: 700;
+  color: #000;
+}
+
+/* Card content: p-5, flex flex-col justify-between */
+.card-content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
   padding: 20px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   color: #fff;
+  z-index: 5;
 }
 
+/* Date: text-xs opacity-80 mb-2 */
 .card-date {
   font-size: 12px;
   opacity: 0.8;
+  margin-bottom: 8px;
+  display: block;
 }
 
-.card-info h3 {
+/* Title: text-xl md:text-2xl font-bold leading-tight */
+.card-title {
   font-size: 20px;
   font-weight: 700;
   line-height: 1.3;
 }
 
+@media (min-width: 768px) {
+  .card-title {
+    font-size: 24px;
+  }
+}
+
+/* Category: px-4 py-2 border border-white/50 text-xs tracking-wider */
 .card-category {
   display: inline-block;
   padding: 8px 16px;
-  border: 1px solid rgba(255,255,255,0.5);
+  border: 1px solid rgba(255, 255, 255, 0.5);
   font-size: 12px;
   letter-spacing: 0.1em;
-  width: fit-content;
 }
 
+/* Indicator: bottom-28 left-1/2 -translate-x-1/2 */
 .culture-indicator {
   position: absolute;
   bottom: 112px;
   left: 50%;
   transform: translateX(-50%);
   text-align: center;
+  z-index: 20;
 }
 
+/* Hint: text-sm text-white/40 */
 .culture-hint {
   font-size: 14px;
-  color: rgba(255,255,255,0.4);
+  color: rgba(255, 255, 255, 0.4);
   margin-bottom: 12px;
 }
 
+/* Dots: flex gap-2 justify-center */
 .culture-dots {
   display: flex;
   gap: 8px;
   justify-content: center;
 }
 
+/* Dot: w-2 h-2 (8x8) rounded-full */
 .culture-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: rgba(255,255,255,0.2);
-  transition: background 0.3s;
+  background: rgba(255, 255, 255, 0.2);
+  transition: background 0.3s ease;
 }
 
 .culture-dot.active {
@@ -578,38 +619,45 @@ body {
 }
 
 /* ========================================
-   Page 6: Video (Phone Carousel)
+   Page 5: Video
    ======================================== */
 
-.page-6 {
+.page-video {
   background: #fff;
   overflow: hidden;
   cursor: pointer;
 }
 
+/* Title: top-8 left-10, text-6xl md:text-7xl font-bold */
 .video-title {
   position: absolute;
   top: 32px;
   left: 40px;
-  font-size: 7vw;
+  font-size: clamp(48px, 7vw, 72px);
   font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #000;
+  z-index: 10;
 }
 
-.video-phone {
+/* Phone frame: top-15% left-8% w-85% h-70%, rounded-[2rem] border border-black/10 */
+.video-phone-frame {
   position: absolute;
   top: 15%;
   left: 8%;
   width: 85%;
   height: 70%;
-  border: 1px solid rgba(0,0,0,0.1);
   border-radius: 32px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
   background: #fff;
-  display: flex;
   overflow: hidden;
+  display: flex;
 }
 
+/* Video list: w-[35%] p-6 flex flex-col justify-center */
 .video-list {
   width: 35%;
+  height: 100%;
   padding: 24px;
   display: flex;
   flex-direction: column;
@@ -617,20 +665,27 @@ body {
   gap: 8px;
 }
 
-.video-item {
-  font-size: 14px;
-  color: rgba(0,0,0,0.3);
+/* List item: font-serif text-sm md:text-base, italic when not active */
+.video-list-item {
+  font-size: clamp(12px, 1vw, 16px);
+  color: rgba(0, 0, 0, 0.3);
   font-style: italic;
   cursor: pointer;
-  transition: all 0.3s;
+  transition: all 0.3s ease;
 }
 
-.video-item.active {
+.video-list-item:hover {
+  opacity: 0.8;
+}
+
+.video-list-item.active {
   color: #000;
   font-weight: 700;
   font-style: normal;
+  opacity: 1;
 }
 
+/* Carousel: w-[65%] relative, flex items-center justify-center */
 .video-carousel {
   width: 65%;
   height: 100%;
@@ -638,15 +693,17 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: visible;
 }
 
+/* Thumbnail: w-[75%] aspect-ratio 16/9, rounded-xl shadow-xl */
 .video-thumb {
   position: absolute;
   width: 75%;
-  aspect-ratio: 16/9;
+  aspect-ratio: 16 / 9;
   border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
   transition: all 0.4s ease-out;
 }
 
@@ -658,6 +715,8 @@ body {
 
 /* ========================================
    Page Indicators
+   - right-8 top-1/2 -translate-y-1/2 z-40
+   - flex flex-col gap-3
    ======================================== */
 
 .page-indicators {
@@ -668,56 +727,26 @@ body {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  z-index: 100;
+  z-index: 40;
 }
 
+/* Indicator: w-2 h-2 (8x8) rounded-full */
 .indicator {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: rgba(0,0,0,0.2);
   border: none;
+  background: rgba(0, 0, 0, 0.2);
   cursor: pointer;
-  transition: all 0.3s;
+  transition: all 0.3s ease;
 }
 
 .indicator:hover {
-  background: rgba(0,0,0,0.4);
+  background: rgba(0, 0, 0, 0.4);
 }
 
+/* Active: bg-black scale-125 */
 .indicator.active {
   background: #000;
   transform: scale(1.25);
-}
-
-/* Dark page indicators */
-.page-2.active ~ .page-indicators .indicator,
-.page-4.active ~ .page-indicators .indicator,
-.page-5.active ~ .page-indicators .indicator {
-  background: rgba(255,255,255,0.2);
-}
-
-.page-2.active ~ .page-indicators .indicator.active,
-.page-4.active ~ .page-indicators .indicator.active,
-.page-5.active ~ .page-indicators .indicator.active {
-  background: #fff;
-}
-
-/* ========================================
-   Animations
-   ======================================== */
-
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.fade-in-up {
-  animation: fadeInUp 0.6s ease forwards;
 }
