@@ -7,9 +7,10 @@ interface Mini3DLogoProps {
   width?: number;
   height?: number;
   className?: string;
+  modelPath?: string;
 }
 
-export function Mini3DLogo({ width = 400, height = 150, className = '' }: Mini3DLogoProps) {
+export function Mini3DLogo({ width = 400, height = 150, className = '', modelPath = '/VOGUE.glb' }: Mini3DLogoProps) {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -40,7 +41,7 @@ export function Mini3DLogo({ width = 400, height = 150, className = '' }: Mini3D
     const loader = new GLTFLoader();
     let vogueModel: THREE.Group | null = null;
 
-    loader.load('/VOGUE.glb', (gltf) => {
+    loader.load(modelPath, (gltf) => {
       vogueModel = gltf.scene;
       vogueModel.scale.set(1, 1, 1);
       vogueModel.position.set(0, 0, 0);
@@ -101,7 +102,7 @@ export function Mini3DLogo({ width = 400, height = 150, className = '' }: Mini3D
         container.removeChild(renderer.domElement);
       }
     };
-  }, [width, height]);
+  }, [width, height, modelPath]);
 
   return (
     <div 

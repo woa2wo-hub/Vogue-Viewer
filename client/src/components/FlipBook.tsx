@@ -217,7 +217,7 @@ function HeroPage() {
         className="absolute left-[75%] bottom-8 -translate-x-1/2 z-10"
         data-testid="hero-title"
       >
-        <Mini3DLogo width={500} height={180} />
+        <Mini3DLogo width={800} height={300} modelPath="/VOGUE_hero.glb" />
       </motion.div>
 
       <motion.div
