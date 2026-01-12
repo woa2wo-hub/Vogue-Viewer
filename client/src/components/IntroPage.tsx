@@ -11,8 +11,10 @@ interface IntroPageProps {
 export function IntroPage({ isDark = false, onTransition }: IntroPageProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isLoaded, setIsLoaded] = useState(false);
-  const spinSpeedRef = useRef(0);
   const isTransitioningRef = useRef(false);
+  const transitionProgressRef = useRef(0);
+  const targetRotationRef = useRef(0);
+  const startRotationRef = useRef(0);
 
   useEffect(() => {
     if (!containerRef.current) return;
@@ -41,6 +43,11 @@ export function IntroPage({ isDark = false, onTransition }: IntroPageProps) {
 
     const loader = new GLTFLoader();
     let vogueModel: THREE.Group | null = null;
+    
+    // Target position (bottom right, matching hero page logo position)
+    const targetX = 2.5;
+    const targetY = -1.8;
+    const targetScale = 0.6;
 
     loader.load('/VOGUE.glb', (gltf) => {
       vogueModel = gltf.scene;
@@ -78,49 +85,60 @@ export function IntroPage({ isDark = false, onTransition }: IntroPageProps) {
     let mouseY = 0;
 
     const handleMouseMove = (event: MouseEvent) => {
+      if (isTransitioningRef.current) return;
       mouseX = (event.clientX / window.innerWidth) * 2 - 1;
       mouseY = -(event.clientY / window.innerHeight) * 2 + 1;
     };
 
     window.addEventListener('mousemove', handleMouseMove);
 
-    // Scroll handler for spin effect
-    const handleWheel = (e: WheelEvent) => {
-      if (isTransitioningRef.current) return;
-      e.preventDefault();
-      e.stopPropagation();
-      
-      // Add spin speed based on scroll
-      spinSpeedRef.current += e.deltaY * 0.002;
-      
-      // If spinning fast enough, trigger transition
-      if (Math.abs(spinSpeedRef.current) > 0.3) {
-        isTransitioningRef.current = true;
-        // Continue spinning for a moment then transition
-        setTimeout(() => {
-          onTransition?.();
-        }, 800);
-      }
+    // Click handler to trigger transition
+    const handleClick = () => {
+      if (isTransitioningRef.current || !vogueModel) return;
+      isTransitioningRef.current = true;
+      transitionProgressRef.current = 0;
+      startRotationRef.current = vogueModel.rotation.y;
+      targetRotationRef.current = startRotationRef.current + Math.PI * 2; // One full rotation
     };
 
-    container.addEventListener('wheel', handleWheel, { passive: false });
+    container.addEventListener('click', handleClick);
+
+    // Easing function for smooth animation
+    const easeInOutCubic = (t: number) => {
+      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    };
 
     let animationId: number;
     const animate = () => {
       animationId = requestAnimationFrame(animate);
 
       if (vogueModel && scene.environment) {
-        // Apply spin from scroll
-        vogueModel.rotation.y += spinSpeedRef.current;
-        
-        // Apply mouse influence (reduced when spinning)
-        if (Math.abs(spinSpeedRef.current) < 0.1) {
-          vogueModel.rotation.y += (mouseX * 0.5 - vogueModel.rotation.y) * 0.02;
+        if (isTransitioningRef.current) {
+          // Animate transition
+          transitionProgressRef.current += 0.008; // Slow transition speed
+          const progress = Math.min(transitionProgressRef.current, 1);
+          const easedProgress = easeInOutCubic(progress);
+          
+          // Rotate one full turn
+          vogueModel.rotation.y = startRotationRef.current + (Math.PI * 2) * easedProgress;
+          
+          // Move to target position
+          vogueModel.position.x = targetX * easedProgress;
+          vogueModel.position.y = targetY * easedProgress;
+          
+          // Scale down
+          const scale = 1 - (1 - targetScale) * easedProgress;
+          vogueModel.scale.set(scale, scale, scale);
+          
+          // Trigger page transition when animation completes
+          if (progress >= 1) {
+            onTransition?.();
+          }
+        } else {
+          // Normal mouse follow behavior
+          vogueModel.rotation.y += (mouseX * 0.5 - vogueModel.rotation.y) * 0.05;
           vogueModel.rotation.x += (-mouseY * 0.3 - vogueModel.rotation.x) * 0.05;
         }
-        
-        // Gradually slow down spin
-        spinSpeedRef.current *= 0.98;
       }
 
       renderer.render(scene, camera);
@@ -141,7 +159,7 @@ export function IntroPage({ isDark = false, onTransition }: IntroPageProps) {
       cancelAnimationFrame(animationId);
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('resize', handleResize);
-      container.removeEventListener('wheel', handleWheel);
+      container.removeEventListener('click', handleClick);
       renderer.dispose();
       if (container.contains(renderer.domElement)) {
         container.removeChild(renderer.domElement);
