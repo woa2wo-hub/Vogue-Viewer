@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLocation } from 'wouter';
 
@@ -10,9 +10,11 @@ const navItems = [
   { name: 'Video', path: '/video' },
 ];
 
-export function TopNav() {
+export function TopNav({ isDarkBg = true }: { isDarkBg?: boolean }) {
   const [isVisible, setIsVisible] = useState(false);
   const [location, setLocation] = useLocation();
+  
+  const hintColor = isDarkBg ? 'text-white' : 'text-black';
 
   const handleClick = (item: typeof navItems[0]) => {
     setLocation(item.path);
@@ -32,20 +34,20 @@ export function TopNav() {
       >
         {!isVisible && (
           <motion.div
-            className="absolute top-4 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 mix-blend-difference"
+            className="absolute top-4 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 1.5 }}
           >
             <motion.div
-              className="text-white text-[10px] tracking-[0.3em] uppercase font-medium"
+              className={`${hintColor} text-[10px] tracking-[0.3em] uppercase font-medium`}
               animate={{ opacity: [0.5, 1, 0.5] }}
               transition={{ duration: 2, repeat: Infinity }}
             >
               Menu
             </motion.div>
             <motion.div
-              className="text-white"
+              className={hintColor}
               animate={{ y: [0, 4, 0] }}
               transition={{ duration: 1, repeat: Infinity, ease: 'easeInOut' }}
             >

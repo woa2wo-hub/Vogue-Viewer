@@ -776,11 +776,9 @@ body {
   gap: 4px;
   opacity: 0;
   animation: fadeIn 1s ease 1.5s forwards;
-  mix-blend-mode: difference;
 }
 
 .nav-hint-text {
-  color: #fff;
   font-size: 10px;
   letter-spacing: 0.3em;
   text-transform: uppercase;
@@ -789,8 +787,15 @@ body {
 }
 
 .nav-hint-arrow {
-  color: #fff;
   animation: bounce 1s ease-in-out infinite;
+}
+
+.nav-hint.dark {
+  color: #fff;
+}
+
+.nav-hint.light {
+  color: #000;
 }
 
 @keyframes fadeIn {

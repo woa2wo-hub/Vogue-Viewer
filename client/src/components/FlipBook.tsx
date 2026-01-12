@@ -146,7 +146,7 @@ export function FlipBook() {
         ))}
       </div>
 
-      <TopNav />
+      <TopNav isDarkBg={currentPage !== 0 && currentPage !== 2} />
     </div>
   );
 }

@@ -132,6 +132,15 @@ function updateIndicators() {
   document.querySelectorAll('.indicator').forEach((ind, i) => {
     ind.classList.toggle('active', i === currentPage);
   });
+  
+  // Update nav hint color based on page background
+  const navHint = document.getElementById('navHint');
+  if (navHint) {
+    // Pages 0 (Hero) and 2 (Categories) have light backgrounds
+    const isLightBg = currentPage === 0 || currentPage === 2;
+    navHint.classList.toggle('light', isLightBg);
+    navHint.classList.toggle('dark', !isLightBg);
+  }
 }
 
 // Indicator clicks
