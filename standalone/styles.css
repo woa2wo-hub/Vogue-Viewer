@@ -763,7 +763,16 @@ body {
   right: 0;
   height: 96px;
   z-index: 100;
-  pointer-events: auto;
+}
+
+.top-nav-trigger::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 20px;
+  background: transparent;
 }
 
 .top-nav {
