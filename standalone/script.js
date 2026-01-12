@@ -7,10 +7,9 @@
 // Global State
 // ========================================
 
-let currentPage = 0;
+let scrollX = 0;
 const totalPages = 6;
-let isAnimating = false;
-let direction = 'forward';
+const maxScroll = (totalPages - 1) * 100;
 
 // Culture page
 let cultureExpandCount = 0;
@@ -93,44 +92,45 @@ animateCursor();
 
 // ========================================
 // Page Navigation
-// Slide effect (daikuhara.jp style)
+// Smooth scroll-based movement
 // ========================================
 
-function goToPage(targetPage) {
-  if (isAnimating) return;
-  if (targetPage === currentPage) return;
-  if (targetPage < 0 || targetPage >= totalPages) return;
-  
-  isAnimating = true;
-  direction = targetPage > currentPage ? 'forward' : 'backward';
-  
-  // Update all pages positions
+function updatePages() {
   document.querySelectorAll('.page').forEach((page, index) => {
-    page.classList.remove('active', 'past', 'future');
+    const pageOffset = index * 100;
+    const translateX = pageOffset - scrollX;
+    const scale = translateX < 0 ? Math.max(0.9, 1 + (translateX / 1000)) : 1;
+    const opacity = translateX < -50 ? 0 : 1;
     
-    if (index < targetPage) {
-      page.classList.add('past');
-    } else if (index > targetPage) {
-      page.classList.add('future');
-    } else {
+    page.style.transform = `translateX(${translateX}%) scale(${scale})`;
+    page.style.opacity = opacity;
+    
+    page.classList.remove('active', 'past', 'future');
+    if (Math.abs(translateX) < 1) {
       page.classList.add('active');
+    } else if (translateX < 0) {
+      page.classList.add('past');
+    } else {
+      page.classList.add('future');
     }
   });
   
-  currentPage = targetPage;
   updateIndicators();
+}
+
+function goToPage(targetPage) {
+  if (targetPage < 0 || targetPage >= totalPages) return;
+  scrollX = targetPage * 100;
+  updatePages();
   
   // Reset culture state when leaving
   if (targetPage !== 4) {
     resetCultureCards();
   }
-  
-  setTimeout(() => {
-    isAnimating = false;
-  }, 1000);
 }
 
 function updateIndicators() {
+  const currentPage = Math.round(scrollX / 100);
   document.querySelectorAll('.indicator').forEach((ind, i) => {
     ind.classList.toggle('active', i === currentPage);
   });
@@ -148,32 +148,16 @@ document.querySelectorAll('.indicator').forEach(ind => {
 // ========================================
 
 document.addEventListener('wheel', (e) => {
-  // Culture page has its own scroll handler
-  if (currentPage === 4) {
-    handleCultureScroll(e);
-    return;
-  }
-  
-  // Video page has its own scroll handler
-  if (currentPage === 5) {
-    handleVideoScroll(e);
-    return;
-  }
-  
-  if (isAnimating) return;
-  
   e.preventDefault();
   
-  if (e.deltaY > 20) {
-    goToPage(currentPage + 1);
-  } else if (e.deltaY < -20) {
-    goToPage(currentPage - 1);
-  }
+  const delta = e.deltaY * 0.15;
+  scrollX = Math.max(0, Math.min(maxScroll, scrollX + delta));
+  updatePages();
 }, { passive: false });
 
 // Keyboard navigation
 document.addEventListener('keydown', (e) => {
-  if (isAnimating) return;
+  const currentPage = Math.round(scrollX / 100);
   
   if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
     e.preventDefault();
@@ -185,22 +169,17 @@ document.addEventListener('keydown', (e) => {
 });
 
 // Touch navigation
-let touchStartY = 0;
+let touchStartX = 0;
 
 document.addEventListener('touchstart', (e) => {
-  touchStartY = e.touches[0].clientY;
+  touchStartX = e.touches[0].clientX;
 }, { passive: true });
 
-document.addEventListener('touchend', (e) => {
-  if (isAnimating) return;
-  
-  const deltaY = touchStartY - e.changedTouches[0].clientY;
-  
-  if (deltaY > 50) {
-    goToPage(currentPage + 1);
-  } else if (deltaY < -50) {
-    goToPage(currentPage - 1);
-  }
+document.addEventListener('touchmove', (e) => {
+  const deltaX = (touchStartX - e.touches[0].clientX) * 0.3;
+  scrollX = Math.max(0, Math.min(maxScroll, scrollX + deltaX));
+  updatePages();
+  touchStartX = e.touches[0].clientX;
 }, { passive: true });
 
 // ========================================
@@ -452,6 +431,6 @@ document.querySelector('.top-nav-logo').addEventListener('click', () => {
 // Initialize
 // ========================================
 
-updateIndicators();
+updatePages();
 
 console.log('VOGUE Magazine 로드 완료!');

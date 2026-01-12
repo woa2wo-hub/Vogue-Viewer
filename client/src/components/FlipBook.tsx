@@ -13,92 +13,63 @@ const pages = [
 ];
 
 export function FlipBook() {
-  const [currentPage, setCurrentPage] = useState(() => {
-    const saved = sessionStorage.getItem('vogue-current-page');
-    return saved ? parseInt(saved, 10) : 0;
-  });
-  const [direction, setDirection] = useState<'forward' | 'backward'>('forward');
+  const [scrollX, setScrollX] = useState(0);
   const [, setLocation] = useLocation();
   const containerRef = useRef<HTMLDivElement>(null);
-  const isAnimatingRef = useRef(false);
-  const currentPageRef = useRef(0);
+  const scrollXRef = useRef(0);
 
-  currentPageRef.current = currentPage;
-
-  useEffect(() => {
-    sessionStorage.setItem('vogue-current-page', currentPage.toString());
-  }, [currentPage]);
+  const maxScroll = (pages.length - 1) * 100;
 
   const goToPage = (targetPage: number) => {
-    if (isAnimatingRef.current) return;
-    if (targetPage === currentPageRef.current) return;
     if (targetPage < 0 || targetPage >= pages.length) return;
-
-    setDirection(targetPage > currentPageRef.current ? 'forward' : 'backward');
-    isAnimatingRef.current = true;
-    setCurrentPage(targetPage);
-    
-    setTimeout(() => {
-      isAnimatingRef.current = false;
-    }, 800);
+    const targetScroll = targetPage * 100;
+    setScrollX(targetScroll);
+    scrollXRef.current = targetScroll;
   };
 
   useEffect(() => {
     const handleWheel = (e: WheelEvent) => {
-      if (pages[currentPageRef.current].type === 'culture') {
-        return;
-      }
       e.preventDefault();
-      if (isAnimatingRef.current) return;
-
-      if (e.deltaY > 20) {
-        const next = currentPageRef.current + 1;
-        if (next < pages.length) {
-          goToPage(next);
-        }
-      } else if (e.deltaY < -20) {
-        const prev = currentPageRef.current - 1;
-        if (prev >= 0) {
-          goToPage(prev);
-        }
-      }
+      
+      const delta = e.deltaY * 0.15;
+      const newScroll = Math.max(0, Math.min(maxScroll, scrollXRef.current + delta));
+      
+      scrollXRef.current = newScroll;
+      setScrollX(newScroll);
     };
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (isAnimatingRef.current) return;
       if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
         e.preventDefault();
-        const next = currentPageRef.current + 1;
-        if (next < pages.length) goToPage(next);
+        const newScroll = Math.min(maxScroll, scrollXRef.current + 100);
+        scrollXRef.current = newScroll;
+        setScrollX(newScroll);
       } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
         e.preventDefault();
-        const prev = currentPageRef.current - 1;
-        if (prev >= 0) goToPage(prev);
+        const newScroll = Math.max(0, scrollXRef.current - 100);
+        scrollXRef.current = newScroll;
+        setScrollX(newScroll);
       }
     };
 
-    let touchStartY = 0;
+    let touchStartX = 0;
     const handleTouchStart = (e: TouchEvent) => {
-      touchStartY = e.touches[0].clientY;
+      touchStartX = e.touches[0].clientX;
     };
 
-    const handleTouchEnd = (e: TouchEvent) => {
-      if (isAnimatingRef.current) return;
-      const deltaY = touchStartY - e.changedTouches[0].clientY;
-      if (deltaY > 50) {
-        const next = currentPageRef.current + 1;
-        if (next < pages.length) goToPage(next);
-      } else if (deltaY < -50) {
-        const prev = currentPageRef.current - 1;
-        if (prev >= 0) goToPage(prev);
-      }
+    const handleTouchMove = (e: TouchEvent) => {
+      const deltaX = (touchStartX - e.touches[0].clientX) * 0.3;
+      const newScroll = Math.max(0, Math.min(maxScroll, scrollXRef.current + deltaX));
+      scrollXRef.current = newScroll;
+      setScrollX(newScroll);
+      touchStartX = e.touches[0].clientX;
     };
 
     const container = containerRef.current;
     if (container) {
       container.addEventListener('wheel', handleWheel, { passive: false });
       container.addEventListener('touchstart', handleTouchStart, { passive: true });
-      container.addEventListener('touchend', handleTouchEnd, { passive: true });
+      container.addEventListener('touchmove', handleTouchMove, { passive: true });
     }
     window.addEventListener('keydown', handleKeyDown);
 
@@ -106,17 +77,19 @@ export function FlipBook() {
       if (container) {
         container.removeEventListener('wheel', handleWheel);
         container.removeEventListener('touchstart', handleTouchStart);
-        container.removeEventListener('touchend', handleTouchEnd);
+        container.removeEventListener('touchmove', handleTouchMove);
       }
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, []);
+  }, [maxScroll]);
 
   const handleExplore = (path?: string) => {
     if (path) {
       setLocation(path);
     }
   };
+
+  const currentPage = Math.round(scrollX / 100);
 
   return (
     <div
@@ -125,9 +98,9 @@ export function FlipBook() {
       data-testid="flip-book"
     >
       {pages.map((page, index) => {
-        const isActive = index === currentPage;
-        const isPast = index < currentPage;
-        const isFuture = index > currentPage;
+        const pageOffset = index * 100;
+        const translateX = pageOffset - scrollX;
+        const isVisible = Math.abs(translateX) <= 100;
         
         return (
           <motion.div
@@ -135,19 +108,19 @@ export function FlipBook() {
             className="absolute inset-0 w-full h-full"
             initial={false}
             animate={{
-              x: isPast ? '-100%' : isFuture ? '100%' : '0%',
-              scale: isPast ? 0.9 : 1,
-              opacity: isPast ? 0 : 1,
+              x: `${translateX}%`,
+              scale: translateX < 0 ? 0.9 + (translateX / 100) * 0.1 : 1,
+              opacity: translateX < -50 ? 0 : 1,
             }}
             transition={{
-              duration: 1,
-              ease: [0.76, 0, 0.24, 1],
+              duration: 0.1,
+              ease: 'linear',
             }}
             style={{
               zIndex: pages.length - index,
             }}
           >
-            {(isActive || Math.abs(index - currentPage) <= 1) && (
+            {isVisible && (
               <PageContent
                 page={page}
                 onExplore={handleExplore}
