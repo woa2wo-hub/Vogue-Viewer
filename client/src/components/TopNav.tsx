@@ -32,22 +32,27 @@ export function TopNav() {
       >
         {!isVisible && (
           <motion.div
-            className="absolute top-0 left-0 right-0 h-[2px] overflow-hidden"
+            className="absolute top-4 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 1 }}
+            transition={{ delay: 1.5 }}
           >
             <motion.div
-              className="h-full bg-gradient-to-r from-transparent via-white/60 to-transparent"
-              animate={{
-                x: ['-100%', '100%'],
-              }}
-              transition={{
-                duration: 3,
-                repeat: Infinity,
-                ease: 'linear',
-              }}
-            />
+              className="text-white/70 text-[10px] tracking-[0.3em] uppercase font-medium"
+              animate={{ opacity: [0.4, 1, 0.4] }}
+              transition={{ duration: 2, repeat: Infinity }}
+            >
+              Menu
+            </motion.div>
+            <motion.div
+              className="text-white/70"
+              animate={{ y: [0, 4, 0] }}
+              transition={{ duration: 1, repeat: Infinity, ease: 'easeInOut' }}
+            >
+              <svg width="12" height="8" viewBox="0 0 12 8" fill="none">
+                <path d="M1 1L6 6L11 1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+              </svg>
+            </motion.div>
           </motion.div>
         )}
         <AnimatePresence>

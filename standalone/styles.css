@@ -767,33 +767,46 @@ body {
 
 .nav-hint {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  overflow: hidden;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
   opacity: 0;
-  animation: fadeIn 1s ease 1s forwards;
+  animation: fadeIn 1s ease 1.5s forwards;
 }
 
-.nav-hint-line {
-  height: 100%;
-  width: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
-  animation: slideHint 3s linear infinite;
+.nav-hint-text {
+  color: rgba(255,255,255,0.7);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  font-weight: 500;
+  animation: pulse 2s infinite;
+}
+
+.nav-hint-arrow {
+  color: rgba(255,255,255,0.7);
+  animation: bounce 1s ease-in-out infinite;
 }
 
 @keyframes fadeIn {
   to { opacity: 1; }
 }
 
-@keyframes slideHint {
-  from { transform: translateX(-100%); }
-  to { transform: translateX(100%); }
+@keyframes pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
 }
 
-.top-nav-trigger:hover .nav-hint,
-.top-nav:hover ~ .top-nav-trigger .nav-hint {
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+
+.top-nav-trigger:hover .nav-hint {
   opacity: 0 !important;
   animation: none;
 }
