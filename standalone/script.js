@@ -430,6 +430,25 @@ function updateVideoDisplay() {
 updateVideoDisplay();
 
 // ========================================
+// Top Nav Menu Click
+// ========================================
+
+document.querySelectorAll('.top-nav-item').forEach(item => {
+  item.addEventListener('click', () => {
+    const page = parseInt(item.dataset.page);
+    goToPage(page);
+    
+    // Hide nav after click
+    document.getElementById('topNav').classList.remove('show');
+  });
+});
+
+// VOGUE logo click -> go to hero
+document.querySelector('.top-nav-logo').addEventListener('click', () => {
+  goToPage(0);
+});
+
+// ========================================
 // Initialize
 // ========================================
 
