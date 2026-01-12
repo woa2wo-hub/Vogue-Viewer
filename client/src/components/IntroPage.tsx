@@ -130,8 +130,10 @@ export function IntroPage({ isDark = false, onTransition }: IntroPageProps) {
           const scale = 1 - (1 - targetScale) * easedProgress;
           vogueModel.scale.set(scale, scale, scale);
           
-          // Trigger page transition when animation completes
-          if (progress >= 1) {
+          // Hold at final position briefly, then transition
+          if (progress >= 1 && transitionProgressRef.current < 1.5) {
+            transitionProgressRef.current += 0.008;
+          } else if (transitionProgressRef.current >= 1.5) {
             onTransition?.();
           }
         } else {
