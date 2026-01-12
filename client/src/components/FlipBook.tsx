@@ -135,7 +135,7 @@ export function FlipBook() {
             className="absolute inset-0 w-full h-full"
             initial={false}
             animate={{
-              y: isPast ? '-100%' : isFuture ? '100%' : '0%',
+              x: isPast ? '-100%' : isFuture ? '100%' : '0%',
               scale: isPast ? 0.9 : 1,
               opacity: isPast ? 0 : 1,
             }}

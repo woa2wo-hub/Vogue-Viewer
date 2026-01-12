@@ -58,7 +58,7 @@ body {
   height: 100%;
   opacity: 1;
   visibility: visible;
-  transform: translateY(100%);
+  transform: translateX(100%);
   transition: all 1s cubic-bezier(0.76, 0, 0.24, 1);
 }
 
@@ -66,20 +66,20 @@ body {
 .page.active {
   opacity: 1;
   visibility: visible;
-  transform: translateY(0) scale(1);
+  transform: translateX(0) scale(1);
 }
 
-/* Past pages - slide up and out */
+/* Past pages - slide left and out */
 .page.past {
   opacity: 0;
-  transform: translateY(-100%) scale(0.9);
+  transform: translateX(-100%) scale(0.9);
 }
 
-/* Future pages - below, ready to enter */
+/* Future pages - right side, ready to enter */
 .page.future {
   opacity: 1;
   visibility: visible;
-  transform: translateY(100%);
+  transform: translateX(100%);
 }
 
 /* ========================================
