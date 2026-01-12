@@ -27,7 +27,7 @@ export function TopNav({ isDarkBg = true }: { isDarkBg?: boolean }) {
   return (
     <>
       <div
-        className="fixed top-0 left-0 right-0 h-24 z-50"
+        className="fixed top-0 left-0 right-0 h-24 z-[9999]"
         onMouseEnter={() => setIsVisible(true)}
         onMouseLeave={() => setIsVisible(false)}
         data-testid="top-nav-trigger"
