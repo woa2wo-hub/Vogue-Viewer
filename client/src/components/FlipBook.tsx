@@ -109,8 +109,6 @@ export function FlipBook() {
             initial={false}
             animate={{
               x: `${translateX}%`,
-              scale: translateX < 0 ? 0.9 + (translateX / 100) * 0.1 : 1,
-              opacity: translateX < -50 ? 0 : 1,
             }}
             transition={{
               duration: 0.1,

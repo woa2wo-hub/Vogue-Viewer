@@ -99,11 +99,9 @@ function updatePages() {
   document.querySelectorAll('.page').forEach((page, index) => {
     const pageOffset = index * 100;
     const translateX = pageOffset - scrollX;
-    const scale = translateX < 0 ? Math.max(0.9, 1 + (translateX / 1000)) : 1;
-    const opacity = translateX < -50 ? 0 : 1;
     
-    page.style.transform = `translateX(${translateX}%) scale(${scale})`;
-    page.style.opacity = opacity;
+    page.style.transform = `translateX(${translateX}%)`;
+    page.style.opacity = 1;
     
     page.classList.remove('active', 'past', 'future');
     if (Math.abs(translateX) < 1) {
