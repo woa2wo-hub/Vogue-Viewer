@@ -21,21 +21,23 @@ export function FlipBook() {
   const containerRef = useRef<HTMLDivElement>(null);
   const scrollXRef = useRef(0);
   const scrollLockedRef = useRef(false);
+  const hasPassedIntroRef = useRef(false);
 
   const maxScroll = (pages.length - 1) * 100;
+  const minScroll = hasPassedIntroRef.current ? 100 : 0;
 
-  const goToPage = (targetPage: number, lockScroll?: boolean) => {
+  const goToPage = (targetPage: number, fromIntro?: boolean) => {
     if (targetPage < 0 || targetPage >= pages.length) return;
     const targetScroll = targetPage * 100;
     setScrollX(targetScroll);
     scrollXRef.current = targetScroll;
     
-    if (lockScroll) {
+    if (fromIntro) {
+      hasPassedIntroRef.current = true;
       scrollLockedRef.current = true;
-      // Unlock scroll after transition animation completes
       setTimeout(() => {
         scrollLockedRef.current = false;
-      }, 500);
+      }, 100);
     }
   };
 
@@ -50,7 +52,8 @@ export function FlipBook() {
       e.preventDefault();
       
       const delta = e.deltaY * 0.15;
-      const newScroll = Math.max(0, Math.min(maxScroll, scrollXRef.current + delta));
+      const currentMinScroll = hasPassedIntroRef.current ? 100 : 0;
+      const newScroll = Math.max(currentMinScroll, Math.min(maxScroll, scrollXRef.current + delta));
       
       scrollXRef.current = newScroll;
       setScrollX(newScroll);
@@ -59,6 +62,7 @@ export function FlipBook() {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (scrollXRef.current < 100 || scrollLockedRef.current) return;
       
+      const currentMinScroll = hasPassedIntroRef.current ? 100 : 0;
       if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
         e.preventDefault();
         const newScroll = Math.min(maxScroll, scrollXRef.current + 100);
@@ -66,7 +70,7 @@ export function FlipBook() {
         setScrollX(newScroll);
       } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
         e.preventDefault();
-        const newScroll = Math.max(0, scrollXRef.current - 100);
+        const newScroll = Math.max(currentMinScroll, scrollXRef.current - 100);
         scrollXRef.current = newScroll;
         setScrollX(newScroll);
       }
@@ -81,7 +85,8 @@ export function FlipBook() {
       if (scrollXRef.current < 100 || scrollLockedRef.current) return;
       
       const deltaX = (touchStartX - e.touches[0].clientX) * 0.3;
-      const newScroll = Math.max(0, Math.min(maxScroll, scrollXRef.current + deltaX));
+      const currentMinScroll = hasPassedIntroRef.current ? 100 : 0;
+      const newScroll = Math.max(currentMinScroll, Math.min(maxScroll, scrollXRef.current + deltaX));
       scrollXRef.current = newScroll;
       setScrollX(newScroll);
       touchStartX = e.touches[0].clientX;

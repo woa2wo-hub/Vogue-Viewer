@@ -1,5 +1,4 @@
 import { motion } from 'framer-motion';
-import { Link } from 'wouter';
 import { ArrowLeft } from 'lucide-react';
 
 interface PageHeaderProps {
@@ -9,6 +8,10 @@ interface PageHeaderProps {
 }
 
 export function PageHeader({ title, tagline, image }: PageHeaderProps) {
+  const handleBack = () => {
+    window.history.back();
+  };
+
   return (
     <header className="relative">
       <div className="h-[50vh] min-h-[400px] relative overflow-hidden">
@@ -22,17 +25,16 @@ export function PageHeader({ title, tagline, image }: PageHeaderProps) {
         )}
 
         <div className="absolute top-6 left-6 z-20">
-          <Link href="/">
-            <motion.button
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              className="flex items-center gap-2 text-white/80 hover:text-white transition-colors"
-              data-testid="back-home"
-            >
-              <ArrowLeft className="w-5 h-5" />
-              <span className="text-xs tracking-[0.2em] uppercase font-medium">VOGUE</span>
-            </motion.button>
-          </Link>
+          <motion.button
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            onClick={handleBack}
+            className="flex items-center gap-2 text-white/80 hover:text-white transition-colors"
+            data-testid="back-home"
+          >
+            <ArrowLeft className="w-5 h-5" />
+            <span className="text-xs tracking-[0.2em] uppercase font-medium">VOGUE</span>
+          </motion.button>
         </div>
 
         <div className="absolute inset-0 flex flex-col justify-end p-8 md:p-16">
