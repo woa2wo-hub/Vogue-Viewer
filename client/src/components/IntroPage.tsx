@@ -46,13 +46,13 @@ export function IntroPage({ isDark = false, onTransition }: IntroPageProps) {
     let vogueModel: THREE.Group | null = null;
     
     // Target position (bottom right, matching hero page logo position)
-    const targetX = 2.5;
-    const targetY = -1.8;
-    const targetScale = 0.6;
+    const targetX = 3.5;
+    const targetY = -2.5;
+    const targetScale = 1.2;
 
     loader.load('/VOGUE.glb', (gltf) => {
       vogueModel = gltf.scene;
-      vogueModel.scale.set(2, 2, 2);
+      vogueModel.scale.set(1.6, 1.6, 1.6);
       vogueModel.position.set(0, 0, 0);
 
       vogueModel.traverse((child) => {
@@ -116,7 +116,7 @@ export function IntroPage({ isDark = false, onTransition }: IntroPageProps) {
       if (vogueModel && scene.environment) {
         if (isAnimatingRef.current) {
           // Animate transition
-          transitionProgressRef.current += 0.008; // Slow transition speed
+          transitionProgressRef.current += 0.012; // Smooth transition speed
           const progress = Math.min(transitionProgressRef.current, 1);
           const easedProgress = easeInOutCubic(progress);
           
