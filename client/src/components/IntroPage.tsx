@@ -52,7 +52,7 @@ export function IntroPage({ isDark = false, onTransition }: IntroPageProps) {
 
     loader.load('/VOGUE.glb', (gltf) => {
       vogueModel = gltf.scene;
-      vogueModel.scale.set(1, 1, 1);
+      vogueModel.scale.set(2, 2, 2);
       vogueModel.position.set(0, 0, 0);
 
       vogueModel.traverse((child) => {
