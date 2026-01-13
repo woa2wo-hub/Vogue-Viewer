@@ -32,6 +32,10 @@ export function FlipBook() {
     
     if (lockScroll) {
       scrollLockedRef.current = true;
+      // Unlock scroll after transition animation completes
+      setTimeout(() => {
+        scrollLockedRef.current = false;
+      }, 500);
     }
   };
 
