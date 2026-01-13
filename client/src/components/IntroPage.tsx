@@ -11,7 +11,8 @@ interface IntroPageProps {
 export function IntroPage({ isDark = false, onTransition }: IntroPageProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isLoaded, setIsLoaded] = useState(false);
-  const isTransitioningRef = useRef(false);
+  const isAnimatingRef = useRef(false);
+  const hasTransitionedRef = useRef(false);
   const transitionProgressRef = useRef(0);
   const targetRotationRef = useRef(0);
   const startRotationRef = useRef(0);
@@ -85,7 +86,7 @@ export function IntroPage({ isDark = false, onTransition }: IntroPageProps) {
     let mouseY = 0;
 
     const handleMouseMove = (event: MouseEvent) => {
-      if (isTransitioningRef.current) return;
+      if (isAnimatingRef.current) return;
       mouseX = (event.clientX / window.innerWidth) * 2 - 1;
       mouseY = -(event.clientY / window.innerHeight) * 2 + 1;
     };
@@ -94,8 +95,8 @@ export function IntroPage({ isDark = false, onTransition }: IntroPageProps) {
 
     // Click handler to trigger transition
     const handleClick = () => {
-      if (isTransitioningRef.current || !vogueModel) return;
-      isTransitioningRef.current = true;
+      if (isAnimatingRef.current || !vogueModel) return;
+      isAnimatingRef.current = true;
       transitionProgressRef.current = 0;
       startRotationRef.current = vogueModel.rotation.y;
       targetRotationRef.current = startRotationRef.current + Math.PI * 2; // One full rotation
@@ -113,7 +114,7 @@ export function IntroPage({ isDark = false, onTransition }: IntroPageProps) {
       animationId = requestAnimationFrame(animate);
 
       if (vogueModel && scene.environment) {
-        if (isTransitioningRef.current) {
+        if (isAnimatingRef.current) {
           // Animate transition
           transitionProgressRef.current += 0.008; // Slow transition speed
           const progress = Math.min(transitionProgressRef.current, 1);
@@ -130,8 +131,9 @@ export function IntroPage({ isDark = false, onTransition }: IntroPageProps) {
           const scale = 1 - (1 - targetScale) * easedProgress;
           vogueModel.scale.set(scale, scale, scale);
           
-          // Animation complete - transition to page 2
-          if (progress >= 1) {
+          // Animation complete - transition to page 2 (only once)
+          if (progress >= 1 && !hasTransitionedRef.current) {
+            hasTransitionedRef.current = true;
             onTransition?.();
           }
         } else {
