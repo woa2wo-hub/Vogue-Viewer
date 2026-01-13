@@ -229,7 +229,7 @@ function HeroPage() {
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.5, duration: 0.8 }}
-        className="absolute left-[75%] bottom-0 -translate-x-1/2 z-10"
+        className="absolute left-[75%] -bottom-[200px] -translate-x-1/2 z-10"
         data-testid="hero-title"
       >
         <Mini3DLogo width={1600} height={600} modelPath="/VOGUE_hero.glb" />
