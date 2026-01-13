@@ -121,16 +121,8 @@ export function IntroPage({ isDark = false, onTransition }: IntroPageProps) {
           const progress = Math.min(transitionProgressRef.current, 1);
           const easedProgress = easeInOutCubic(progress);
           
-          // Rotate one full turn
+          // Rotate one full turn (stay in place, same size)
           vogueModel.rotation.y = startRotationRef.current + (Math.PI * 2) * easedProgress;
-          
-          // Move to target position
-          vogueModel.position.x = targetX * easedProgress;
-          vogueModel.position.y = targetY * easedProgress;
-          
-          // Scale down
-          const scale = 1 - (1 - targetScale) * easedProgress;
-          vogueModel.scale.set(scale, scale, scale);
           
           // Start fade out at 70% progress
           if (progress >= 0.7 && !isFadingOut) {
