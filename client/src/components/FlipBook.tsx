@@ -20,18 +20,32 @@ export function FlipBook() {
   const [, setLocation] = useLocation();
   const containerRef = useRef<HTMLDivElement>(null);
   const scrollXRef = useRef(0);
+  const scrollLockedRef = useRef(false);
 
   const maxScroll = (pages.length - 1) * 100;
 
-  const goToPage = (targetPage: number) => {
+  const goToPage = (targetPage: number, lockScroll?: boolean) => {
     if (targetPage < 0 || targetPage >= pages.length) return;
     const targetScroll = targetPage * 100;
     setScrollX(targetScroll);
     scrollXRef.current = targetScroll;
+    
+    if (lockScroll) {
+      scrollLockedRef.current = true;
+      setTimeout(() => {
+        scrollLockedRef.current = false;
+      }, 500);
+    }
   };
 
   useEffect(() => {
     const handleWheel = (e: WheelEvent) => {
+      // Skip if on intro page or scroll is locked
+      if (scrollXRef.current < 100 || scrollLockedRef.current) {
+        e.preventDefault();
+        return;
+      }
+      
       e.preventDefault();
       
       const delta = e.deltaY * 0.15;
@@ -125,7 +139,7 @@ export function FlipBook() {
               <PageContent
                 page={page}
                 onExplore={handleExplore}
-                onGoToNextPage={() => goToPage(currentPage + 1)}
+                onGoToNextPage={() => goToPage(currentPage + 1, currentPage === 0)}
                 onGoToPrevPage={() => goToPage(currentPage - 1)}
               />
             )}
