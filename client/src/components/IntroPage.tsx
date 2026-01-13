@@ -171,7 +171,7 @@ export function IntroPage({ isDark = false, onTransition }: IntroPageProps) {
 
   return (
     <div 
-      className={`relative w-full h-full ${isDark ? 'bg-black' : 'bg-white'}`}
+      className={`relative w-full h-full ${isDark ? 'bg-black' : 'bg-white'} cursor-pointer`}
       data-testid="intro-page"
     >
       <div ref={containerRef} className="absolute inset-0" />
@@ -181,6 +181,14 @@ export function IntroPage({ isDark = false, onTransition }: IntroPageProps) {
           <div className={`text-2xl font-display tracking-[0.3em] ${isDark ? 'text-white' : 'text-black'}`}>
             LOADING...
           </div>
+        </div>
+      )}
+      
+      {isLoaded && (
+        <div className="absolute bottom-12 left-1/2 -translate-x-1/2 animate-pulse">
+          <span className={`text-sm tracking-[0.3em] uppercase ${isDark ? 'text-white/60' : 'text-black/60'}`}>
+            click
+          </span>
         </div>
       )}
     </div>
