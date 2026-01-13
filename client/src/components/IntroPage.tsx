@@ -11,6 +11,7 @@ interface IntroPageProps {
 export function IntroPage({ isDark = false, onTransition }: IntroPageProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isLoaded, setIsLoaded] = useState(false);
+  const [isFadingOut, setIsFadingOut] = useState(false);
   const isAnimatingRef = useRef(false);
   const hasTransitionedRef = useRef(false);
   const transitionProgressRef = useRef(0);
@@ -131,10 +132,17 @@ export function IntroPage({ isDark = false, onTransition }: IntroPageProps) {
           const scale = 1 - (1 - targetScale) * easedProgress;
           vogueModel.scale.set(scale, scale, scale);
           
+          // Start fade out at 70% progress
+          if (progress >= 0.7 && !isFadingOut) {
+            setIsFadingOut(true);
+          }
+          
           // Animation complete - transition to page 2 (only once)
           if (progress >= 1 && !hasTransitionedRef.current) {
             hasTransitionedRef.current = true;
-            onTransition?.();
+            setTimeout(() => {
+              onTransition?.();
+            }, 300);
           }
         } else {
           // Normal mouse follow behavior
@@ -167,11 +175,11 @@ export function IntroPage({ isDark = false, onTransition }: IntroPageProps) {
         container.removeChild(renderer.domElement);
       }
     };
-  }, [onTransition]);
+  }, [onTransition, isFadingOut]);
 
   return (
     <div 
-      className={`relative w-full h-full ${isDark ? 'bg-black' : 'bg-white'} cursor-pointer`}
+      className={`relative w-full h-full ${isDark ? 'bg-black' : 'bg-white'} cursor-pointer transition-opacity duration-500 ${isFadingOut ? 'opacity-0' : 'opacity-100'}`}
       data-testid="intro-page"
     >
       <div ref={containerRef} className="absolute inset-0" />
