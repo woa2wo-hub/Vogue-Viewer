@@ -12,11 +12,9 @@ export function IntroPage({ isDark = false, onTransition }: IntroPageProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isLoaded, setIsLoaded] = useState(false);
   const [isFadingOut, setIsFadingOut] = useState(false);
-  const isAnimatingRef = useRef(false);
+  const [loadingProgress, setLoadingProgress] = useState(0);
   const hasTransitionedRef = useRef(false);
-  const transitionProgressRef = useRef(0);
-  const targetRotationRef = useRef(0);
-  const startRotationRef = useRef(0);
+  const startTimeRef = useRef<number | null>(null);
 
   useEffect(() => {
     if (!containerRef.current) return;
@@ -45,11 +43,6 @@ export function IntroPage({ isDark = false, onTransition }: IntroPageProps) {
 
     const loader = new GLTFLoader();
     let vogueModel: THREE.Group | null = null;
-    
-    // Target position (bottom right, matching hero page logo position)
-    const targetX = 3.5;
-    const targetY = -2.5;
-    const targetScale = 1.2;
 
     loader.load('/VOGUE.glb', (gltf) => {
       vogueModel = gltf.scene;
@@ -73,6 +66,7 @@ export function IntroPage({ isDark = false, onTransition }: IntroPageProps) {
 
       scene.add(vogueModel);
       setIsLoaded(true);
+      startTimeRef.current = Date.now();
     }, undefined, (error) => {
       console.error('Model load error:', error);
     });
@@ -83,63 +77,34 @@ export function IntroPage({ isDark = false, onTransition }: IntroPageProps) {
       scene.environment = texture;
     });
 
-    let mouseX = 0;
-    let mouseY = 0;
-
-    const handleMouseMove = (event: MouseEvent) => {
-      if (isAnimatingRef.current) return;
-      mouseX = (event.clientX / window.innerWidth) * 2 - 1;
-      mouseY = -(event.clientY / window.innerHeight) * 2 + 1;
+    const easeInOutQuint = (t: number) => {
+      return t < 0.5 ? 16 * t * t * t * t * t : 1 - Math.pow(-2 * t + 2, 5) / 2;
     };
 
-    window.addEventListener('mousemove', handleMouseMove);
-
-    // Click handler to trigger transition
-    const handleClick = () => {
-      if (isAnimatingRef.current || !vogueModel) return;
-      isAnimatingRef.current = true;
-      transitionProgressRef.current = 0;
-      startRotationRef.current = vogueModel.rotation.y;
-      targetRotationRef.current = startRotationRef.current + Math.PI * 2; // One full rotation
-    };
-
-    container.addEventListener('click', handleClick);
-
-    // Easing function for smooth animation
-    const easeInOutCubic = (t: number) => {
-      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-    };
+    const ROTATION_DURATION = 4000;
+    const TOTAL_DURATION = 6000;
 
     let animationId: number;
     const animate = () => {
       animationId = requestAnimationFrame(animate);
 
-      if (vogueModel && scene.environment) {
-        if (isAnimatingRef.current) {
-          // Animate transition
-          transitionProgressRef.current += 0.012; // Smooth transition speed
-          const progress = Math.min(transitionProgressRef.current, 1);
-          const easedProgress = easeInOutCubic(progress);
-          
-          // Rotate one full turn (stay in place, same size)
-          vogueModel.rotation.y = startRotationRef.current + (Math.PI * 2) * easedProgress;
-          
-          // Start fade out at 70% progress
-          if (progress >= 0.7 && !isFadingOut) {
-            setIsFadingOut(true);
-          }
-          
-          // Animation complete - transition to page 2 (only once)
-          if (progress >= 1 && !hasTransitionedRef.current) {
-            hasTransitionedRef.current = true;
-            setTimeout(() => {
-              onTransition?.();
-            }, 300);
-          }
-        } else {
-          // Normal mouse follow behavior
-          vogueModel.rotation.y += (mouseX * 0.5 - vogueModel.rotation.y) * 0.05;
-          vogueModel.rotation.x += (-mouseY * 0.3 - vogueModel.rotation.x) * 0.05;
+      if (vogueModel && scene.environment && startTimeRef.current) {
+        const elapsed = Date.now() - startTimeRef.current;
+        
+        const rotationCycle = (elapsed % ROTATION_DURATION) / ROTATION_DURATION;
+        const easedRotation = easeInOutQuint(rotationCycle);
+        vogueModel.rotation.y = easedRotation * Math.PI * 2;
+        
+        const progress = Math.min(elapsed / TOTAL_DURATION, 1);
+        setLoadingProgress(progress * 100);
+        
+        if (progress >= 0.85 && !isFadingOut) {
+          setIsFadingOut(true);
+        }
+        
+        if (elapsed >= TOTAL_DURATION && !hasTransitionedRef.current) {
+          hasTransitionedRef.current = true;
+          onTransition?.();
         }
       }
 
@@ -159,9 +124,7 @@ export function IntroPage({ isDark = false, onTransition }: IntroPageProps) {
 
     return () => {
       cancelAnimationFrame(animationId);
-      window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('resize', handleResize);
-      container.removeEventListener('click', handleClick);
       renderer.dispose();
       if (container.contains(renderer.domElement)) {
         container.removeChild(renderer.domElement);
@@ -171,7 +134,7 @@ export function IntroPage({ isDark = false, onTransition }: IntroPageProps) {
 
   return (
     <div 
-      className={`relative w-full h-full ${isDark ? 'bg-black' : 'bg-white'} cursor-pointer transition-opacity duration-500 ${isFadingOut ? 'opacity-0' : 'opacity-100'}`}
+      className={`relative w-full h-full ${isDark ? 'bg-black' : 'bg-white'} transition-opacity duration-700 ${isFadingOut ? 'opacity-0' : 'opacity-100'}`}
       data-testid="intro-page"
     >
       <div ref={containerRef} className="absolute inset-0" />
@@ -185,10 +148,13 @@ export function IntroPage({ isDark = false, onTransition }: IntroPageProps) {
       )}
       
       {isLoaded && (
-        <div className="absolute bottom-12 left-1/2 -translate-x-1/2 animate-pulse">
-          <span className={`text-[0.5rem] tracking-[0.3em] uppercase ${isDark ? 'text-white/60' : 'text-black/60'}`}>
-            click
-          </span>
+        <div className="absolute bottom-16 left-1/2 -translate-x-1/2 w-48">
+          <div className={`h-[1px] w-full ${isDark ? 'bg-white/20' : 'bg-black/20'}`}>
+            <div 
+              className={`h-full ${isDark ? 'bg-white' : 'bg-black'} transition-all duration-100 ease-linear`}
+              style={{ width: `${loadingProgress}%` }}
+            />
+          </div>
         </div>
       )}
     </div>
