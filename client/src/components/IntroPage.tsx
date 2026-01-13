@@ -98,7 +98,7 @@ export function IntroPage({ isDark = false, onTransition }: IntroPageProps) {
         const progress = Math.min(elapsed / TOTAL_DURATION, 1);
         setLoadingProgress(progress * 100);
         
-        if (progress >= 0.85 && !isFadingOut) {
+        if (progress >= 0.95 && !isFadingOut) {
           setIsFadingOut(true);
         }
         
