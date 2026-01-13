@@ -240,20 +240,14 @@ function HeroPage() {
 
       <div className="absolute right-0 top-0 w-1/2 h-full bg-white" />
       
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.5, duration: 0.8 }}
+      <div
         className="absolute left-[75%] -bottom-[200px] -translate-x-1/2 z-10"
         data-testid="hero-title"
       >
         <Mini3DLogo width={1600} height={600} modelPath="/VOGUE_hero.glb" />
-      </motion.div>
+      </div>
 
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.3 }}
+      <div
         className="absolute left-[75%] top-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 overflow-hidden z-10"
       >
         <img
@@ -261,7 +255,7 @@ function HeroPage() {
           alt="Thumbnail"
           className="w-full h-full object-cover"
         />
-      </motion.div>
+      </div>
     </div>
   );
 }
