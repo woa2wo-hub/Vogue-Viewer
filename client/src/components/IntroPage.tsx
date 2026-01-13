@@ -131,8 +131,8 @@ export function IntroPage({ isDark = false, onTransition }: IntroPageProps) {
           const scale = 1 - (1 - targetScale) * easedProgress;
           vogueModel.scale.set(scale, scale, scale);
           
-          // Transition earlier for seamless effect (at 85% progress)
-          if (progress >= 0.85 && !hasTransitionedRef.current) {
+          // Transition early for seamless effect (at 30% progress)
+          if (progress >= 0.3 && !hasTransitionedRef.current) {
             hasTransitionedRef.current = true;
             onTransition?.();
           }
