@@ -12,8 +12,8 @@ export function CustomCursor() {
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
-      cursorX.set(e.clientX - 37.5);
-      cursorY.set(e.clientY - 37.5);
+      cursorX.set(e.clientX - 30);
+      cursorY.set(e.clientY - 30);
       setIsVisible(true);
     };
 
@@ -40,8 +40,8 @@ export function CustomCursor() {
     <motion.div
       className="fixed pointer-events-none z-[9999] rounded-full"
       style={{
-        width: '75px',
-        height: '75px',
+        width: '60px',
+        height: '60px',
         x: cursorXSpring,
         y: cursorYSpring,
         backgroundColor: 'white',
