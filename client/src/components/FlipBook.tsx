@@ -34,7 +34,7 @@ export function FlipBook() {
       scrollLockedRef.current = true;
       setTimeout(() => {
         scrollLockedRef.current = false;
-      }, 500);
+      }, 1500);
     }
   };
 
@@ -56,6 +56,8 @@ export function FlipBook() {
     };
 
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (scrollXRef.current < 100 || scrollLockedRef.current) return;
+      
       if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
         e.preventDefault();
         const newScroll = Math.min(maxScroll, scrollXRef.current + 100);
@@ -75,6 +77,8 @@ export function FlipBook() {
     };
 
     const handleTouchMove = (e: TouchEvent) => {
+      if (scrollXRef.current < 100 || scrollLockedRef.current) return;
+      
       const deltaX = (touchStartX - e.touches[0].clientX) * 0.3;
       const newScroll = Math.max(0, Math.min(maxScroll, scrollXRef.current + deltaX));
       scrollXRef.current = newScroll;
