@@ -32,16 +32,13 @@ export function FlipBook() {
     
     if (lockScroll) {
       scrollLockedRef.current = true;
-      setTimeout(() => {
-        scrollLockedRef.current = false;
-      }, 1500);
     }
   };
 
   useEffect(() => {
     const handleWheel = (e: WheelEvent) => {
-      // Skip if on intro page or scroll is locked
-      if (scrollXRef.current < 100 || scrollLockedRef.current) {
+      // Skip if on intro page or hero page (page 0 or 1) or scroll is locked
+      if (scrollXRef.current <= 100 || scrollLockedRef.current) {
         e.preventDefault();
         return;
       }
@@ -56,7 +53,7 @@ export function FlipBook() {
     };
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (scrollXRef.current < 100 || scrollLockedRef.current) return;
+      if (scrollXRef.current <= 100 || scrollLockedRef.current) return;
       
       if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
         e.preventDefault();
@@ -77,7 +74,7 @@ export function FlipBook() {
     };
 
     const handleTouchMove = (e: TouchEvent) => {
-      if (scrollXRef.current < 100 || scrollLockedRef.current) return;
+      if (scrollXRef.current <= 100 || scrollLockedRef.current) return;
       
       const deltaX = (touchStartX - e.touches[0].clientX) * 0.3;
       const newScroll = Math.max(0, Math.min(maxScroll, scrollXRef.current + deltaX));
