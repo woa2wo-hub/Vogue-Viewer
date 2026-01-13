@@ -130,7 +130,10 @@ export function IntroPage({ isDark = false, onTransition }: IntroPageProps) {
           const scale = 1 - (1 - targetScale) * easedProgress;
           vogueModel.scale.set(scale, scale, scale);
           
-          // Animation complete - stay at final position (no page transition)
+          // Animation complete - transition to page 2
+          if (progress >= 1) {
+            onTransition?.();
+          }
         } else {
           // Normal mouse follow behavior
           vogueModel.rotation.y += (mouseX * 0.5 - vogueModel.rotation.y) * 0.05;
