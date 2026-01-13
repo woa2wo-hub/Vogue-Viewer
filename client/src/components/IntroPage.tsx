@@ -82,7 +82,7 @@ export function IntroPage({ isDark = false, onTransition }: IntroPageProps) {
     };
 
     const ROTATION_DURATION = 4000;
-    const TOTAL_DURATION = 6000;
+    const TOTAL_DURATION = 9000;
 
     let animationId: number;
     const animate = () => {
