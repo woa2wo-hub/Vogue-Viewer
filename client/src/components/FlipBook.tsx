@@ -183,12 +183,16 @@ interface PageContentProps {
 function PageContent({ page, onExplore, onGoToNextPage, onGoToPrevPage }: PageContentProps) {
   if (page.type === 'intro-black') {
     return (
-      <>
-        <IntroPage isDark={true} onTransition={onGoToNextPage} />
-        <div className="absolute inset-0 pointer-events-none">
+      <div className="relative w-full h-full">
+        {/* HeroPage underneath */}
+        <div className="absolute inset-0 z-0">
           <HeroPage />
         </div>
-      </>
+        {/* IntroPage on top */}
+        <div className="absolute inset-0 z-10">
+          <IntroPage isDark={true} onTransition={onGoToNextPage} />
+        </div>
+      </div>
     );
   }
 
